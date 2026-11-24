@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import ActivityCard from '../components/ActivityCard.astro'
+import PhotoSlot from '../components/PhotoSlot.astro'
+import { localBusiness } from '../lib/schema'
+import { formatIdr } from '../lib/format'
+import { COMBO_RULES, quote, type PricedActivity } from '../lib/pricing'
+import { SITE } from '../lib/site'
+
+const activities = (await getCollection('activities')).map((e) => e.data)
+const popular = ['parasailing-adventure', 'jet-ski-solo', 'sea-walker', 'banana-boat']
+  .map((slug) => activities.find((a) => a.slug === slug))
+  .filter(Boolean) as typeof activities
+
+const bySlug = new Map<string, PricedActivity>(activities.map((a) => [a.slug, a]))
+const combos = (await getCollection('combos'))
+  .map((e) => e.data)
+  .filter((c) => c.featured && c.needsReview.length === 0 && c.activitySlugs.length > 0)
+  .map((combo) => ({
+    combo,
+    result: quote(
+      combo.activitySlugs.map((s) => bySlug.get(s)).filter(Boolean) as PricedActivity[],
+      combo.minPeople,
+      combo.extras
+    )
+  }))
+  .filter(({ result }) => result.priced)
+
+const cheapest = Math.min(...activities.map((a) => a.priceIdr))
+
+const pillars = [
+  {
+    title: 'One price, published',
+    body: 'The number on this page is the number you pay. Gear, instructor and hotel pickup are inside it. Nobody sells you anything at the beach.'
+  },
+  {
+    title: 'Timed from the jetty',
+    body: 'Fifteen minutes means fifteen minutes on the water, counted from the moment you leave the jetty — not from when you arrive at the desk.'
+  },
+  {
+    title: 'Confirmed before you leave',
+    body: 'A real slot with a date, a time and a pickup, sent to you in writing. Not a message someone might answer.'
+  }
+]
+---
+
+<BaseLayout
+  title="Home"
+  description="Jet ski, parasailing and sea walking at Tanjung Benoa, Bali. Published all-in prices, timed activities and hotel pickup included."
+  path="/"
+  jsonLd={[localBusiness()]}
+>
+  <section class="bg-ink text-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-24">
+      <div>
+        <p class="text-[0.7rem] uppercase tracking-[0.2em] text-sand">Tanjung Benoa, Bali</p>
+        <h1 class="mt-5 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-semibold">
+          The price you see is the price you pay.
+        </h1>
+        <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/75">
+          Jet ski, parasailing and sea walking off Bali's south cape. Every activity is timed from
+          the jetty, hotel pickup is included, and the price is final before you book.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/combos"
+            class="rounded-sm bg-signal px-7 py-3.5 font-semibold text-white transition-colors hover:bg-signal-hover"
+          >
+            See combos
+          </a>
+          <a
+            href="/activities"
+            class="rounded-sm border border-white/25 px-7 py-3.5 font-semibold text-white transition-colors hover:border-white"
+          >
+            All activities
+          </a>
+        </div>
+        <p class="tnum mt-6 text-sm text-white/55">
+          From {formatIdr(cheapest)} per person · {activities.length} activities
+        </p>
+      </div>
+
+      <div class="border border-white/10">
+        <PhotoSlot label="Hero — parasailing over Benoa, shot by us" ratio="4 / 5" priority={true} />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16">
+    <h2 class="font-display text-[length:var(--text-section)] font-semibold">
+      What you are actually buying
+    </h2>
+    <div class="mt-8 grid gap-px bg-line sm:grid-cols-3">
+      {
+        pillars.map((p) => (
+          <div class="bg-surface p-6">
+            <h3 class="font-display text-lg font-semibold">{p.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-surface">
+    <div class="mx-auto max-w-6xl px-5 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="font-display text-[length:var(--text-section)] font-semibold">Most booked</h2>
+        <a href="/activities" class="text-sm font-semibold text-signal hover:underline">
+          All {activities.length} activities
+        </a>
+      </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {popular.map((a) => <ActivityCard {...a} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    combos.length > 0 && (
+      <section class="mx-auto max-w-6xl px-5 py-16">
+        <h2 class="font-display text-[length:var(--text-section)] font-semibold">
+          Build it yourself, or start from one of ours
+        </h2>
+        <p class="mt-3 max-w-xl text-muted">
+          Nothing here is a fixed package. Pick any activities you like and change your mind as
+          often as you want — {COMBO_RULES.discountFrom} or more and{' '}
+          {Math.round(COMBO_RULES.discountRate * 100)}% comes off.
+        </p>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          {combos.map(({ combo, result }) => (
+            <a
+              href={`/build?p=${combo.minPeople}&${combo.activitySlugs.map((s) => `a=${s}`).join('&')}`}
+              class="flex flex-col border border-line bg-surface p-6 transition-colors hover:border-ink"
+            >
+              <h3 class="font-display text-xl font-semibold">{combo.name}</h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{combo.summary}</p>
+              <p class="mt-5 border-t border-line pt-4">
+                <span class="tnum text-sm font-semibold">
+                  {formatIdr(result.perPerson)} per person
+                </span>
+                <span class="tnum mt-0.5 block text-xs text-verified">
+                  {result.discountApplies
+                    ? `saves ${formatIdr(Math.round(result.discount / combo.minPeople))} each`
+                    : `one more activity unlocks ${Math.round(COMBO_RULES.discountRate * 100)}% off`}
+                </span>
+              </p>
+            </a>
+          ))}
+        </div>
+        <a
+          href="/build"
+          class="mt-8 inline-block rounded-sm bg-signal px-8 py-3.5 font-semibold text-white transition-colors hover:bg-signal-hover"
+        >
+          Open the builder
+        </a>
+      </section>
+    )
+  }
+
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-3xl px-5 py-16 text-center">
+      <h2 class="font-display text-[length:var(--text-section)] font-semibold">
+        Booking opens when the slots do
+      </h2>
+      <p class="mt-4 text-white/75">
+        Online rates are lower than the published prices at the beach. Indonesian citizens pay a
+        {' '}{formatIdr(SITE.depositIdrDomestic)} deposit and settle the rest on site.
+      </p>
+      <a
+        href="/book"
+        class="mt-8 inline-block rounded-sm bg-signal px-8 py-3.5 font-semibold text-white transition-colors hover:bg-signal-hover"
+      >
+        Start a booking
+      </a>
+    </div>
+  </section>
+</BaseLayout>

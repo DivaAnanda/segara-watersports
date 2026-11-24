@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { breadcrumbs } from '../lib/schema'
+
+/**
+ * Headings are the questions guests actually search for. Answers stay null
+ * until the operator confirms them, and the FAQPage schema only includes
+ * answered entries — so no competitor policy gets republished as ours.
+ */
+const topics: { q: string; a: string | null }[] = [
+  { q: 'What should I wear and bring?', a: null },
+  { q: 'Where and when does hotel pickup happen?', a: null },
+  { q: 'Are lockers available, and do they cost anything?', a: null },
+  { q: 'What happens if the weather cancels my slot?', a: null },
+  { q: 'Can non-swimmers join?', a: null },
+  { q: 'What are the age limits?', a: null },
+  { q: 'Which medical conditions prevent diving or sea walking?', a: null },
+  { q: 'How long after diving can I fly?', a: null }
+]
+
+const answered = topics.filter((t) => t.a !== null)
+
+const faqSchema =
+  answered.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: answered.map((t) => ({
+            '@type': 'Question',
+            name: t.q,
+            acceptedAnswer: { '@type': 'Answer', text: t.a }
+          }))
+        }
+      ]
+    : []
+---
+
+<BaseLayout
+  title="Before you go"
+  description="Pickup, what to bring, lockers, weather policy, age limits and medical restrictions for watersports at Tanjung Benoa."
+  path="/before-you-go"
+  jsonLd={[
+    breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Before you go', path: '/before-you-go' }]),
+    ...faqSchema
+  ]}
+>
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-3xl px-5 py-14">
+      <h1 class="font-display text-[length:var(--text-section)] font-semibold">Before you go</h1>
+      <p class="mt-4 text-white/75">
+        The practical questions, answered in one place instead of buried in terms and conditions.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-3xl px-5 py-14">
+    <dl class="divide-y divide-line border-y border-line">
+      {
+        topics.map((topic) => (
+          <div class="py-5">
+            <dt class="font-display text-lg font-semibold">{topic.q}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-muted">
+              {topic.a ?? 'Awaiting confirmation from the operator.'}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</BaseLayout>

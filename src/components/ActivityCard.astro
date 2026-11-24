@@ -1,0 +1,46 @@
+---
+import PhotoSlot from './PhotoSlot.astro'
+import { priceLabel } from '../lib/format'
+
+interface Props {
+  slug: string
+  name: string
+  summary: string
+  priceIdr: number
+  priceUnit: 'person' | 'booking' | 'boat'
+  partySize: number
+  duration: string
+  image: string | null
+}
+
+const { slug, name, summary, priceIdr, priceUnit, partySize, duration, image } = Astro.props
+---
+
+<article class="group flex flex-col border border-line bg-surface">
+  <a href={`/activities/${slug}`} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+    <PhotoSlot label={name} src={image} ratio="3 / 2" />
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <div class="flex items-baseline justify-between gap-3">
+      <h3 class="font-display text-xl font-semibold">
+        <a href={`/activities/${slug}`} class="after:absolute after:inset-0 hover:text-signal">
+          {name}
+        </a>
+      </h3>
+      <span class="tnum shrink-0 text-sm text-muted">{duration}</span>
+    </div>
+
+    <p class="flex-1 text-sm leading-relaxed text-muted">{summary}</p>
+
+    <p class="tnum border-t border-line pt-3 text-sm font-semibold text-ink">
+      {priceLabel(priceIdr, priceUnit, partySize)}
+    </p>
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+  }
+</style>

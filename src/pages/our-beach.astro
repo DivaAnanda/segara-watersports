@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PhotoSlot from '../components/PhotoSlot.astro'
+
+/**
+ * Replaces the old About page, which claimed "150+ Monthly Adventurers" and
+ * "100% Safety Compliance". Only claims the operator can evidence go here.
+ */
+const blocks = [
+  {
+    heading: 'The crew',
+    body: 'Names, roles and certifications of the people who take you out, with their photographs.'
+  },
+  {
+    heading: 'The equipment',
+    body: 'What we run, how old it is, and when each machine was last serviced.'
+  },
+  {
+    heading: 'Finding us',
+    body: 'Where the jetty is, where to park, and how hotel pickup works.'
+  }
+]
+---
+
+<BaseLayout
+  title="Our beach"
+  description="Who runs Segara, what equipment we use, and where to find us at Tanjung Benoa."
+  path="/our-beach"
+>
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-3xl px-5 py-14">
+      <h1 class="font-display text-[length:var(--text-section)] font-semibold">Our beach</h1>
+      <p class="mt-4 text-white/75">
+        Crew, equipment and where the jetty is. No numbers we cannot show you.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-4xl px-5 py-14">
+    <div class="border border-line">
+      <PhotoSlot label="The jetty and the crew at Tanjung Benoa" ratio="16 / 9" />
+    </div>
+
+    <div class="mt-10 grid gap-8 sm:grid-cols-3">
+      {
+        blocks.map((block) => (
+          <section>
+            <h2 class="font-display text-lg font-semibold">{block.heading}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{block.body}</p>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

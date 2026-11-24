@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { SITE } from '../lib/site'
+import { formatIdr } from '../lib/format'
+
+const activities = (await getCollection('activities')).map((a) => ({
+  slug: a.data.slug,
+  name: a.data.name,
+  priceIdr: a.data.priceIdr,
+  priceUnit: a.data.priceUnit,
+  partySize: a.data.partySize,
+  duration: a.data.duration
+}))
+
+const steps = [
+  'Pick your activities or a combo, and the number of people.',
+  'Choose a date and time slot, and give us the hotel for pickup.',
+  'Pay the deposit or the full amount.',
+  'Get the confirmation, the pickup time and the driver contact in writing.'
+]
+---
+
+<BaseLayout
+  title="Book"
+  description="How booking works at Segara: pick activities, choose a slot, pay a deposit, and get written confirmation before you leave your hotel."
+  path="/book"
+>
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-3xl px-5 py-14">
+      <h1 class="font-display text-[length:var(--text-section)] font-semibold">Book a slot</h1>
+      <p class="mt-4 text-white/75">
+        Four steps, one screen on a phone, and a confirmation you can show the driver.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-3xl px-5 py-14">
+    <!-- Filled in from the builder's query string. Hidden when arriving directly. -->
+    <section hidden data-selection class="mb-12 border border-line bg-surface p-7">
+      <h2 class="font-display text-xl font-semibold">Your combo</h2>
+      <p data-selection-meta class="mt-1 text-sm text-muted"></p>
+      <ul data-selection-lines class="mt-5 space-y-2.5 text-sm"></ul>
+      <p class="mt-5 flex items-baseline justify-between border-t border-line pt-5">
+        <span class="text-sm text-muted">Total</span>
+        <span data-selection-total class="tnum font-display text-2xl font-semibold"></span>
+      </p>
+      <a href="/build" class="mt-4 inline-block text-sm font-semibold text-signal hover:underline">
+        Change this combo
+      </a>
+    </section>
+
+    <ol class="space-y-5">
+      {
+        steps.map((step, i) => (
+          <li class="flex gap-5 border-b border-line pb-5">
+            <span class="tnum shrink-0 font-display text-xl font-semibold text-signal">{i + 1}</span>
+            <p class="text-muted">{step}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-8 text-sm text-muted">
+      Online rates are lower than the published prices at the beach. Indonesian citizens pay a{' '}
+      {formatIdr(SITE.depositIdrDomestic)} deposit and settle the balance on site.
+    </p>
+
+    <div class="mt-10 border border-line bg-surface p-7">
+      <h2 class="font-display text-xl font-semibold">Checkout is not wired up yet</h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        The payment step is the next phase, and this page is where the form will live. No contact
+        channel is shown here yet because none has been configured.
+      </p>
+    </div>
+  </div>
+
+  <script type="application/json" id="book-data" set:html={JSON.stringify(activities)} />
+
+  <script>
+    import { quote, type PricedActivity } from '../lib/pricing'
+    import { formatIdr } from '../lib/format'
+
+    const dataEl = document.getElementById('book-data')
+    const panel = document.querySelector<HTMLElement>('[data-selection]')
+    const params = new URLSearchParams(location.search)
+    const slugs = params.getAll('a')
+
+    if (dataEl && panel && slugs.length > 0) {
+      const all = JSON.parse(dataEl.textContent ?? '[]') as PricedActivity[]
+      const bySlug = new Map(all.map((a) => [a.slug, a]))
+      const selected = slugs.map((s) => bySlug.get(s)).filter(Boolean) as PricedActivity[]
+      const people = Math.max(Number.parseInt(params.get('p') ?? '2', 10) || 2, 1)
+
+      if (selected.length > 0) {
+        const result = quote(selected, people)
+
+        const meta = panel.querySelector<HTMLElement>('[data-selection-meta]')
+        if (meta) {
+          meta.textContent = `${selected.length} ${
+            selected.length === 1 ? 'activity' : 'activities'
+          } · ${people} people · ${formatIdr(result.perPerson)} per person`
+        }
+
+        const list = panel.querySelector<HTMLElement>('[data-selection-lines]')
+        if (list) {
+          for (const line of result.lines) {
+            const li = document.createElement('li')
+            li.className = 'flex justify-between gap-3'
+            const name = document.createElement('span')
+            name.textContent = line.name
+            const amount = document.createElement('span')
+            amount.className = 'tnum shrink-0 text-muted'
+            amount.textContent = formatIdr(line.total)
+            li.append(name, amount)
+            list.append(li)
+          }
+        }
+
+        const total = panel.querySelector<HTMLElement>('[data-selection-total]')
+        if (total) total.textContent = formatIdr(result.total)
+
+        panel.hidden = false
+      }
+    }
+  </script>
+</BaseLayout>

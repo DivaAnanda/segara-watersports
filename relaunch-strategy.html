@@ -1,0 +1,745 @@
+<title>Tirta Watersport Relaunch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single editorial column, full-bleed section bands, data in bordered tables. Ocean ink + sea mist + sunset coral. */
+:root{
+  --bg:#EEF2F3; --surface:#FFFFFF; --surface-2:#E4EBED; --line:#CCD8DC;
+  --fg:#0A1D26; --muted:#56696F;
+  --accent:#C33C24; --accent-soft:#FBEAE5; --accent-line:#F0BCAF;
+  --good:#0C7A63; --good-soft:#E2F1EC;
+  --warn:#8A5A0E; --warn-soft:#F7EDDB;
+  --ink-band:#0A1D26; --ink-band-fg:#E6EFF1; --ink-band-muted:#9DB2B8; --ink-band-line:#1F3A44;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --brandface:"Fraunces",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --maxw:62rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#071419; --surface:#0D2129; --surface-2:#0F262F; --line:#1E3A44;
+  --fg:#E3ECEF; --muted:#9DB2B8;
+  --accent:#FF7E60; --accent-soft:#2A1510; --accent-line:#5A2B1E;
+  --good:#45BFA0; --good-soft:#0C2A24;
+  --warn:#D9A13F; --warn-soft:#2B2110;
+  --ink-band:#040E12; --ink-band-fg:#E3ECEF; --ink-band-muted:#9DB2B8; --ink-band-line:#1A323B;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#071419; --surface:#0D2129; --surface-2:#0F262F; --line:#1E3A44;
+  --fg:#E3ECEF; --muted:#9DB2B8;
+  --accent:#FF7E60; --accent-soft:#2A1510; --accent-line:#5A2B1E;
+  --good:#45BFA0; --good-soft:#0C2A24;
+  --warn:#D9A13F; --warn-soft:#2B2110;
+  --ink-band:#040E12; --ink-band-fg:#E3ECEF; --ink-band-muted:#9DB2B8; --ink-band-line:#1A323B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--surface-2)}
+.band-ink{background:var(--ink-band);color:var(--ink-band-fg)}
+.band-ink .eyebrow{color:var(--ink-band-muted)}
+.band-ink h2,.band-ink h3,.band-ink h4,.band-ink p{color:var(--ink-band-fg)}
+section{padding-block:3.75rem}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-0.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6.2vw,3.6rem);line-height:1.04;font-weight:800}
+h2{font-size:clamp(1.55rem,3.6vw,2.2rem);line-height:1.12}
+h3{font-size:1.12rem;line-height:1.3;letter-spacing:-0.01em}
+h4{font-size:.95rem;line-height:1.35;letter-spacing:0}
+p{margin:0;max-width:40rem}
+em{font-style:italic}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.lede{font-size:1.1rem;color:var(--muted);max-width:38rem}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.stack-lg{display:flex;flex-direction:column;gap:2rem}
+.stack-sm{display:flex;flex-direction:column;gap:.5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.15rem;min-width:0}
+.band-ink .card{background:#0E2630;border-color:var(--ink-band-line)}
+.card p{color:var(--muted);font-size:.9rem}
+.band-ink .card p{color:var(--ink-band-muted)}
+.tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.16rem .45rem;border-radius:2px;display:inline-block;white-space:nowrap;align-self:flex-start}
+.t-crit{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.t-good{background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
+.t-warn{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.875rem;min-width:34rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.lose,td.warncell{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+.win{color:var(--good);font-weight:500}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.kicker{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:-.02em;color:var(--accent)}
+.quote{font-family:var(--brandface);font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.3;font-weight:400;max-width:36rem;margin:0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem}
+.sw{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.sw .chip{height:4.25rem}
+.sw .meta{padding:.5rem .6rem;display:flex;flex-direction:column;gap:.1rem}
+.sw .nm{font-size:.78rem;font-weight:600}
+.sw .hx{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.25rem}
+.spec .big{font-family:var(--brandface);font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0;max-width:22ch}
+.spec .sub{font-family:var(--body);font-size:.92rem;color:var(--muted);margin-top:.75rem}
+.list{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:.4rem}
+.list strong{color:var(--fg);font-weight:600}
+.band-ink .list{color:var(--ink-band-muted)}
+.band-ink .list strong{color:var(--ink-band-fg)}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+.step .no{font-family:var(--mono);font-size:.72rem;color:var(--accent);border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:2px;padding:.22rem .45rem;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.toc a{color:var(--ink-band-muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.toc a:hover{color:#FF7E60;border-bottom-color:#FF7E60}
+a{color:var(--accent)}
+a:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero{background:var(--ink-band);color:var(--ink-band-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:3.25rem}
+.hero h1{color:#FFFFFF}
+.hero .lede{color:var(--ink-band-muted);font-size:1.12rem;max-width:37rem}
+.hero .eyebrow{color:#FF7E60}
+.verdict{border-left:3px solid var(--accent);padding-left:1.1rem}
+.foot{font-size:.8rem;color:var(--muted);font-family:var(--mono);max-width:46rem;line-height:1.5}
+.srcs{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:.4rem}
+.srcs a{color:var(--muted)}
+.srcs p{max-width:52rem}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:.4rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">Brand &amp; web strategy &middot; Tanjung Benoa, Bali &middot; 24 Nov 2026</p>
+      <h1>Stop selling the cheapest jet ski. Start selling certainty.</h1>
+      <p class="lede">Every operator on that beach competes on price, and the competitor you named already owns that story. The gap nobody is filling is what foreign travellers actually worry about: getting haggled, getting upsold, and getting eight minutes of a fifteen-minute ride.</p>
+    </div>
+    <nav class="toc">
+      <a href="#audit">01 Old build</a>
+      <a href="#teardown">02 Competitor</a>
+      <a href="#price">03 Price trap</a>
+      <a href="#audience">04 Audience</a>
+      <a href="#position">05 Position</a>
+      <a href="#brand">06 Brand</a>
+      <a href="#site">07 The site</a>
+      <a href="#seo">08 Search</a>
+      <a href="#plan">09 Build plan</a>
+      <a href="#decisions">10 Decisions</a>
+    </nav>
+  </div>
+</header>
+
+<section id="audit">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">01 &mdash; What is actually in the old project</p>
+      <h2>Good bones, no business logic, and the competitor&rsquo;s email address</h2>
+      <p>The build at <span class="num">Projects/Tirta Watersport</span> is Astro 5 with Tailwind 4 across five static pages. The stack is the right call and worth keeping. Almost everything on top of it is generator scaffolding that was never finished.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card stack-sm">
+        <span class="tag t-good">Keep</span>
+        <h3>Astro 5 + Tailwind 4</h3>
+        <p>Correct choice. Ships almost no JavaScript, renders static HTML that Google indexes immediately, and content collections will handle twelve activities and a dozen combos without a CMS bill.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-good">Keep</span>
+        <h3>The price and duration data</h3>
+        <p>Twelve activities with prices, durations and party sizes, plus eight combos. This is real commercial input and the only genuine content in the repo.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-crit">Replace</span>
+        <h3>Every image</h3>
+        <p>All hero and activity images are hotlinked <span class="num">lh3.googleusercontent.com/aida-public/</span> URLs, which is temporary Google Stitch output. They will break. Jet Ski Solo and Jet Ski Couple share one photo; Snorkeling and Scuba Diving share another.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-crit">Fix today</span>
+        <h3>Leftover competitor data</h3>
+        <p>The contact page ships <span class="num">hello@balidewata.com</span> as the email address. The floating button points at <span class="num">wa.me/yournumber</span>. The footer reads &copy; 2024. The page title is &ldquo;Liquid Glass Edition&rdquo;.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-crit">Replace</span>
+        <h3>Invented trust claims</h3>
+        <p>The About page states &ldquo;150+ Monthly Adventurers&rdquo; and &ldquo;100% Safety Compliance&rdquo;. Unverifiable numbers weaken trust rather than build it, and a safety guarantee stated as a percentage is the kind of claim that attracts a complaint.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-crit">Replace</span>
+        <h3>Package A through H</h3>
+        <p>The combos are named by letter, exactly like the competitor&rsquo;s. Nobody can choose between &ldquo;Package C&rdquo; and &ldquo;Package E&rdquo;, so they take the cheapest or they leave.</p>
+      </div>
+    </div>
+
+    <div class="card stack-sm">
+      <h3>Smaller things that still matter</h3>
+      <ul class="list">
+        <li>Three icon fonts are loaded in the layout &mdash; Material Icons Round, Material Symbols Outlined and duplicates &mdash; and they render-block the page.</li>
+        <li>Every section starts at <span class="num">opacity: 0</span> waiting for an IntersectionObserver. If the script fails, the page is blank.</li>
+        <li>No per-page meta description, no Open Graph, no sitemap, no structured data, no canonical tags.</li>
+        <li>No booking exists anywhere. Every &ldquo;Book Now&rdquo; is a styled <span class="num">&lt;button&gt;</span> with no handler.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="teardown" class="band">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">02 &mdash; Competitor teardown</p>
+      <h2>balidewatawatersport.com is a price list wearing a website</h2>
+      <p>I pulled the live page apart. It converts, because it buys Google Ads traffic and funnels everyone into WhatsApp. But it is beatable on nearly every axis at once, and some of the gaps are open goals.</p>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>What they do</th><th>Evidence</th><th>Why it is an opening</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Prices baked into images</strong></td>
+            <td class="num">Rp 400.000 rendered inside the photo</td>
+            <td class="lose">Invisible to Google, to screen readers and to any translation. Changing one price means re-exporting fourteen images.</td>
+          </tr>
+          <tr>
+            <td><strong>No structured data at all</strong></td>
+            <td class="num">0 &times; application/ld+json</td>
+            <td class="lose">A site that is entirely products, offers and FAQs, with zero Product, Offer or FAQPage markup. No rich results, no price shown in search listings.</td>
+          </tr>
+          <tr>
+            <td><strong>WhatsApp is the only checkout</strong></td>
+            <td class="num">wa.me/6285183015975</td>
+            <td class="lose">No date, no party size, no payment, no confirmation. Every booking is manual, and every enquiry outside admin hours goes cold.</td>
+          </tr>
+          <tr>
+            <td><strong>Nineteen packages named by number</strong></td>
+            <td>Packages 1&ndash;13, then A&ndash;F, sorted by price</td>
+            <td class="lose">Nobody can tell Packages 9 from Packages 11. Decision fatigue pushes people to the cheapest row or off the page.</td>
+          </tr>
+          <tr>
+            <td><strong>Fabricated testimonials</strong></td>
+            <td>Six quotes on a loop: Daniel Roberts, Olivia Walker, Lucas Martinez&hellip;</td>
+            <td class="lose">No photo, no date, no platform, no link. Generic Western names on an Indonesian operator read as fake to exactly the audience they target.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Translate widget, no hreflang</strong></td>
+            <td class="num">translate.google.com/element.js</td>
+            <td class="lose">Client-side translation is not indexed. They rank in English only, in a market where close to half the arrivals are not from English-speaking countries.</td>
+          </tr>
+          <tr>
+            <td><strong>Images served far too large</strong></td>
+            <td class="num">2160&nbsp;px tall into a 224&nbsp;px slot</td>
+            <td class="lose">89 requests on a jQuery, Bootstrap, slick and wow.js stack. Mobile load is the leak, and mobile is where the research happens.</td>
+          </tr>
+          <tr>
+            <td><strong>Language leaks</strong></td>
+            <td>&ldquo;BLOG &amp; ARTIKEL&rdquo;, &ldquo;Baca Selengkapnya&rdquo;, &ldquo;Jet Ski Instruktur&rdquo;, &ldquo;Parasiling Adv&rdquo;</td>
+            <td class="lose">An English-targeted site with Indonesian navigation and a typo in a headline product name. Small signals, and foreign buyers read them as risk.</td>
+          </tr>
+          <tr>
+            <td><strong>Three blog posts, all 24 Jul 2024</strong></td>
+            <td>One of them is about ATV packages</td>
+            <td class="lose">The content engine is dead. Every informational query in this niche is unclaimed.</td>
+          </tr>
+          <tr>
+            <td><strong>Paid traffic into a weak page</strong></td>
+            <td class="num">AW-16669470634, GTM-MSFQD467</td>
+            <td class="warncell">They are spending real money. Respect this one: they will outspend you on ads while you build. Plan for organic and owned channels to take months, not weeks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card stack-sm">
+      <span class="tag t-warn">What they get right</span>
+      <h3>Three things worth copying</h3>
+      <ul class="list">
+        <li><strong>Dual pricing is stated plainly.</strong> &ldquo;Online rates are lower than on-site published prices&rdquo; is repeated everywhere. It gives a reason to book now instead of at the beach, and it is honest about how that beach actually works.</li>
+        <li><strong>Operational detail is present.</strong> Age limits for Sea Walker and Diving, no flying within 24 hours of a dive, asthma and heart condition exclusions, free lockers, no jewellery. This is exactly what an anxious first-timer searches for.</li>
+        <li><strong>Custom combos are allowed.</strong> Their terms permit any mix of three or more activities for two or more people. They just never built an interface for it. That is the gap.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="price">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">03 &mdash; The price trap</p>
+      <h2>You are already cheaper, and it will not save you</h2>
+      <p>The price list in the old build undercuts the competitor on eight of eleven comparable activities, by as much as Rp&nbsp;130.000 on a solo jet ski. That looks like an advantage. It is not one you can bank.</p>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Activity</th><th>Tirta (old list)</th><th>Bali Dewata</th><th>Gap</th></tr></thead>
+        <tbody>
+          <tr><td>Banana Boat</td><td class="num">60,000</td><td class="num">60,000</td><td class="num">&mdash;</td></tr>
+          <tr><td>Donut Boat</td><td class="num">85,000</td><td class="num">95,000</td><td class="num win">&minus;10,000</td></tr>
+          <tr><td>Snorkeling</td><td class="num">130,000</td><td class="num">135,000</td><td class="num win">&minus;5,000</td></tr>
+          <tr><td>Jet Ski (with instructor)</td><td class="num">150,000</td><td class="num">180,000</td><td class="num win">&minus;30,000</td></tr>
+          <tr><td>Fly Fish</td><td class="num">150,000</td><td class="num">185,000</td><td class="num win">&minus;35,000</td></tr>
+          <tr><td>Parasailing Adventure</td><td class="num">230,000</td><td class="num">250,000</td><td class="num win">&minus;20,000</td></tr>
+          <tr><td>Sea Walker</td><td class="num">280,000</td><td class="num">300,000</td><td class="num win">&minus;20,000</td></tr>
+          <tr><td>Scuba Diving</td><td class="num">300,000</td><td class="num">300,000</td><td class="num">&mdash;</td></tr>
+          <tr><td>Jet Ski Solo</td><td class="num">370,000</td><td class="num">500,000</td><td class="num win">&minus;130,000</td></tr>
+          <tr><td>Fly Board</td><td class="num">400,000</td><td class="num">400,000</td><td class="num">&mdash;</td></tr>
+          <tr><td>Jet Ski Couple</td><td class="num">550,000</td><td class="num">650,000</td><td class="num win">&minus;100,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">IDR per person. Glass Bottom + Turtle Island is not comparable: the old list prices it at 450,000 per boat for ten people, the competitor at 250,000 per person.</p>
+
+    <div class="grid3">
+      <div class="card stack-sm">
+        <h4>Price is matchable in an afternoon</h4>
+        <p>They can edit a number. You cannot defend a position a competitor erases before lunch, and they have the ad budget to make it hurt.</p>
+      </div>
+      <div class="card stack-sm">
+        <h4>The OTAs sit below both of you</h4>
+        <p>Klook, Viator and Expedia already list the same Tanjung Benoa combos, some under US$10. They take 20&ndash;30% commission and still undercut direct. A pure price shopper is not your customer.</p>
+      </div>
+      <div class="card stack-sm">
+        <h4>Cheapest reads as riskiest</h4>
+        <p>To someone who has read that Benoa operators push hard upsells and cut ride times short, the lowest number on the beach is a warning, not an offer.</p>
+      </div>
+    </div>
+
+    <p class="quote">Use the price advantage. Do not build the brand on it. Show it as proof that the published price is honest, not as the reason to book.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="audience" class="band-ink">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">04 &mdash; Who actually shows up</p>
+      <h2>&ldquo;International&rdquo; does not mean &ldquo;Western&rdquo;</h2>
+      <p>Bali recorded roughly 4.59 million direct international arrivals from January to August 2026, against a 6.5 million target for the year. Australia is the single largest source market at about 23.5% of August arrivals. Behind it sit China, India, Malaysia, Singapore and South Korea. Close to half of inbound is intra-Asian.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card stack-sm">
+        <h3>Design for two readers at once</h3>
+        <p>The Australian couple reads reviews, books a week or two ahead, and wants the all-in price with no surprises at the counter. The Malaysian or Korean family group books closer in, usually on a phone, often mid-trip, and wants the pickup logistics confirmed. English is the shared language, but neither reader is served by marketing prose.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>Mobile is where this is won or lost</h3>
+        <p>Around 65% of travel research happens on phones while only about a third of bookings complete there. Every step removed between a phone screen and a confirmed slot is the real conversion work, and it is where the competitor&rsquo;s 89-request jQuery page is weakest.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>The complaints are the brief</h3>
+        <p>Recurring traveller criticism of Tanjung Benoa operators: aggressive upselling, inconsistent equipment, activity durations shorter than advertised. Three specific fears. A brand that answers all three by name holds a position nobody else is defending.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>English-first, not English-only</h3>
+        <p>Build English-first with real routed translations later, never a Translate widget. Indonesian matters for domestic walk-up and the deposit rule. Simplified Chinese and Korean are the highest-value additions after that, and both are completely unserved by the competitor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="position">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">05 &mdash; Positioning</p>
+      <h2>The certainty play</h2>
+      <p>Everyone on that beach shouts the same two words: cheap and fun. The unclaimed word is <em>certain</em>. It is defensible because it is operational rather than a number, so a competitor cannot match it by editing a price field. They would have to change how they run the beach.</p>
+    </div>
+
+    <div class="verdict stack-sm">
+      <p class="kicker">Positioning statement</p>
+      <p>For travellers who want Tanjung Benoa&rsquo;s water sports without the haggling, the upsell or the shortened ride, Tirta is the operator that publishes one all-in price, times every activity, and confirms the slot before you leave your hotel.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card stack-sm">
+        <span class="tag t-good">Pillar 01</span>
+        <h3>One price, published, all-in</h3>
+        <p>The number on the page is the number you pay. Hotel pickup, gear, instructor and insurance named inside the price, not discovered at the counter. Say out loud that nobody sells you anything on the beach.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-good">Pillar 02</span>
+        <h3>Timed, and you can hold us to it</h3>
+        <p>Fifteen minutes means fifteen minutes on the water, measured from the jetty. Publish the definition. This answers the most common complaint in the area, and most competitors cannot copy it because they cannot deliver it.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-good">Pillar 03</span>
+        <h3>Confirmed before you arrive</h3>
+        <p>A real booking with a date, a time, a party size and a confirmation you can show the driver. Not a WhatsApp message somebody may answer.</p>
+      </div>
+      <div class="card stack-sm">
+        <span class="tag t-good">Pillar 04</span>
+        <h3>Safety as specifics, not as 100%</h3>
+        <p>Replace the invented compliance figure with the detail travellers actually search for: age ranges, medical exclusions, the 24-hour no-fly rule after diving, the non-swimmer policy, locker cost, and what happens when weather cancels.</p>
+      </div>
+    </div>
+
+    <div class="card stack-sm">
+      <h3>Voice</h3>
+      <p>Calm, specific, unexcited. The category screams in capitals with three exclamation marks, so a composed voice reads as competence. Short sentences, real numbers, no &ldquo;ultimate&rdquo;, no &ldquo;unforgettable&rdquo;, no &ldquo;we define the standard of adventure&rdquo;.</p>
+      <div class="vs">
+        <div class="stack-sm">
+          <p class="eyebrow" style="color:var(--accent)">Instead of</p>
+          <p style="font-size:.92rem">&ldquo;Ride The Ocean Waves. Experience the thrill of Tanjung Benoa with premium watersport activities.&rdquo;</p>
+        </div>
+        <div class="stack-sm">
+          <p class="eyebrow" style="color:var(--good)">Write</p>
+          <p style="font-size:.92rem">&ldquo;Jet ski, parasailing and sea walking off Bali&rsquo;s south cape. Published prices, timed rides, hotel pickup included. Pick your slot in under a minute.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="brand" class="band">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">06 &mdash; Brand direction</p>
+      <h2>Change the name. Pronunciation is not the reason.</h2>
+      <p>I recommended keeping Tirta on the strength of the Tirta Empul association. Having now checked the field properly, I am reversing that. The association is real, but the word is occupied &mdash; most damagingly by a dive operator on your own street with a twenty-year head start.</p>
+    </div>
+
+    <div class="stack">
+      <h3>Where &ldquo;Tirta&rdquo; already lives</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Who</th><th>What and where</th><th>Overlap</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Benoa Tirta Harum Dive &amp; Watersport</strong></td>
+              <td>PADI-registered dive centre on Jl. Pratama, Tanjung Benoa. Owns <span class="num">benoatirtaharum.com</span>, <span class="num">@benoatirtaharum</span>, a TripAdvisor attraction listing. Its own site claims 28 years; a directory says 22+.</td>
+              <td class="lose">Same word, same category, same street. This alone decides it.</td>
+            </tr>
+            <tr><td>Puri Tirta Villas</td><td>Villa enclave, Benoa peninsula, Nusa Dua</td><td class="lose">Same peninsula, adjacent category</td></tr>
+            <tr><td>Tirta Spa &amp; Sauna</td><td>Wyndham Tamansari Jivva Resort, Bali</td><td class="lose">Tourism, water-adjacent</td></tr>
+            <tr><td>Tirta Wangi Spa</td><td>Komaneka resort, Ubud</td><td class="lose">Tourism, water-adjacent</td></tr>
+            <tr><td>Tirta Mandala Spa</td><td>Puri Saraswati Dijiwa, Ubud</td><td class="lose">Tourism, water-adjacent</td></tr>
+            <tr><td>Tirta Sari / Tirta at La Villa / Villa Tirta Nila</td><td>Hotel in Tegallalang, villa in Canggu, villa in Candidasa</td><td class="lose">Bali accommodation</td></tr>
+            <tr>
+              <td>Perumda Tirta <em>&lt;anything&gt;</em></td>
+              <td>Indonesia&rsquo;s municipal water utilities: Tirta Giri Nata, Tirta Makmur, Tirta Benteng, Tirta Tugu, Tirta Amerta, Tirta Tuah Benua, and dozens more</td>
+              <td class="warncell">Invisible to foreigners, but to any Indonesian guest the word reads as a water board</td>
+            </tr>
+            <tr><td><span class="num">tirta.com</span></td><td>Already registered</td><td class="lose">The clean exact-match is never available to you</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot">Checked 24 Nov 2026. Domain status queried against the Verisign .com registry, not a reseller.</p>
+    </div>
+
+    <div class="stack">
+      <h3>On pronunciation: Tirta is fine, and that was never the risk</h3>
+      <p>Two syllables, five letters, no silent letters, no cluster that is illegal in English, nothing like Fj&auml;llr&auml;ven or Hyundai. On any reasonable scale, Tirta sits in the easy tier. There is one real wrinkle and one thing worth knowing about how pronunciation affects money.</p>
+      <div class="grid2">
+        <div class="card stack-sm">
+          <span class="tag t-warn">The real wrinkle</span>
+          <h3>Two pronunciations will circulate</h3>
+          <p>Australians, Britons and New Zealanders are non-rhotic: they read <span class="num">-ir-</span> before a consonant as &ldquo;ur&rdquo;, so Tirta becomes TUR-ta. Americans and Canadians say TEER-ta. Your biggest market, Australia at roughly 23.5% of arrivals, lands on the version furthest from the Indonesian one. That splits word of mouth and voice search, not reading.</p>
+        </div>
+        <div class="card stack-sm">
+          <span class="tag t-good">The useful rule</span>
+          <h3>Avoid r-before-consonant in the name</h3>
+          <p>An <span class="num">r</span> between two vowels (se-ga-ra) is pronounced identically by every English accent. An <span class="num">r</span> before a consonant (tir-ta, amer-ta) is not. This is a cheap, concrete filter to run every candidate name through, and almost nobody does it.</p>
+        </div>
+        <div class="card stack-sm">
+          <span class="tag t-good">What the research says</span>
+          <h3>Fluency moves trust, measurably</h3>
+          <p>Easy-to-say names raise perceived trustworthiness and purchase intent, with processing fluency as the mechanism. A study on unfamiliar bottled-water brands found fluent names raised perceived <em>purity</em>; another found pronounceable seller names raised perceived trustworthiness even when subjects were told to correct for it. Relevant to a company selling safety in water.</p>
+        </div>
+        <div class="card stack-sm">
+          <span class="tag t-warn">But keep it in proportion</span>
+          <h3>It barely touches the booking funnel</h3>
+          <p>Booking is reading and tapping, not speaking. Pronunciation affects recall, word of mouth, voice search and whether someone can tell a friend the name correctly. Those are real but second-order, and the published studies are lab experiments on unfamiliar or nonsense names. The honest estimate for Tirta is a small penalty, not a conversion problem.</p>
+        </div>
+      </div>
+      <p class="quote">You asked the wrong question, and that is useful: Tirta will not cost you bookings because people cannot say it. It will cost you bookings because a guest searching your name finds a different operator two doors down.</p>
+    </div>
+
+    <div class="stack">
+      <h3>Criteria for the replacement</h3>
+      <ul class="list">
+        <li><strong>Two syllables, seven letters or fewer.</strong> It has to fit a jetty sign, a rash vest, a favicon and a WhatsApp display name.</li>
+        <li><strong>No r before a consonant.</strong> So it sounds the same in Sydney and in Los Angeles.</li>
+        <li><strong>No letter pairs that split English readers:</strong> <span class="num">ny</span>, <span class="num">dj</span>, <span class="num">ngg</span>, <span class="num">eu</span>.</li>
+        <li><strong>Spellable from hearing it once.</strong> Test it by saying it out loud and asking someone to type it.</li>
+        <li><strong>Not used by any Bali or Benoa marine operator,</strong> and the .com is free.</li>
+      </ul>
+    </div>
+
+    <div class="stack">
+      <h3>Shortlist, after the field check</h3>
+      <p>One criterion came from the client and it is a good one: in Balinese a final <span class="num">a</span> is realised as a schwa, so Toya is said &ldquo;TOY-&#601;&rdquo; locally and &ldquo;TOY-ah&rdquo; by guests. Worth recording that this applies to <em>every</em> Balinese word ending in <span class="num">a</span>, Segara and Tirta included, and that it falls on the unstressed final syllable, so the two versions stay recognisably the same word. That is a different and much milder problem than Tirta&rsquo;s TEER/TUR split, which changes the <em>stressed</em> vowel and yields two things that do not sound alike.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Meaning and read</th><th>Field check</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Segara</strong><br><span class="num">se-GAR-ah</span></td>
+              <td>Balinese and Indonesian for sea. Every syllable is open, and the r sits between vowels so it survives rhotic and non-rhotic accents intact.</td>
+              <td class="warncell">No marine operator uses it. But Segara Village Hotel is an established Sanur resort, and Segara is a street name in both Tanjung Benoa (Jl. Segara Lor, Jl. Segara Geni) and Sanur (Jl. Segara Ayu), so map and local results will be noisy.</td>
+              <td class="win">Recommended<br><span class="num">segarabenoa.com</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cape Benoa</strong><br><span class="num">cape ben-OH-ah</span></td>
+              <td>A straight translation: <em>tanjung</em> means cape. Zero pronunciation risk and it places you instantly. Loses the Balinese resonance.</td>
+              <td class="win">Not in use anywhere in the field.</td>
+              <td class="win">Viable<br><span class="num">capebenoa.com</span></td>
+            </tr>
+            <tr>
+              <td><strong>Toya</strong><br><span class="num">TOY-ah</span></td>
+              <td>Balinese for water, everyday register. Phonetically the cleanest candidate of all of them.</td>
+              <td class="win">No operator uses it.</td>
+              <td class="warncell">Declined by the client over the Balinese schwa</td>
+            </tr>
+            <tr>
+              <td><strong>Ombak</strong><br><span class="num">OM-bak</span></td>
+              <td>Indonesian and Malay for wave. Ends in a consonant, so the schwa question does not arise at all.</td>
+              <td class="lose">Occupied in the field: Ombak Bali (PADI 5-Star dive and surf, Sanur), Ombak-Ombak Surf School (South Kuta), Raja Ombak liveaboard.</td>
+              <td class="lose">Ruled out</td>
+            </tr>
+            <tr>
+              <td><strong>Seagara</strong><br><span class="num">unstable</span></td>
+              <td>A coinage folding &ldquo;sea&rdquo; into Segara.</td>
+              <td class="warncell">Unused, and <span class="num">seagara.com</span> is free. That is the one real argument for it.</td>
+              <td class="lose">Not recommended</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h3>Why not Seagara</h3>
+      <div class="grid2">
+        <div class="card stack-sm">
+          <h4>It creates the problem you are avoiding</h4>
+          <p><span class="num">ea</span> is the least stable vowel pair in English: sea, head, great, bear, idea. An English reader has at least three plausible goes at Seagara. Segara has one. The coinage is strictly worse on the exact criterion that ruled out Toya.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>It breaks spelling from hearing</h4>
+          <p>A guest hears &ldquo;se-GAR-a&rdquo; from a friend and types <span class="num">segara</span>. They land on the Sanur hotel, not on you. You would also be fighting Google&rsquo;s autocorrect, which will push Seagara back to Segara indefinitely.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>It reads as a typo to half your market</h4>
+          <p>Every Indonesian and Balinese guest, every member of staff and every local partner sees a misspelt word. For a brand whose whole position is careful and trustworthy, a spelling error in its own name is an expensive joke.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>You do not need it</h4>
+          <p>The usual reason to coin a word is that the real one is gone. It is not: <span class="num">segarabenoa.com</span>, <span class="num">segarawatersport.com</span> and <span class="num">segaradive.com</span> are all free.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h3>And keep &ldquo;Watersport&rdquo; out of the name itself</h3>
+      <ul class="list">
+        <li><strong>Everyone on that beach already does it.</strong> Bali Dewata Watersport, Bintang Dive &amp; Watersport, Batara Dive &amp; Watersport, Benoa Tirta Harum Dive &amp; Watersport, Basuka Watersport, Mawar Kuning Dive &amp; Water Sports. Adding it makes you the sixth of the same thing.</li>
+        <li><strong>The singular is not English.</strong> Native speakers write &ldquo;water sports&rdquo; or &ldquo;watersports&rdquo;. &ldquo;Watersport&rdquo; is an Indonesian-English convention, and it reads slightly off on a site whose job is to look trustworthy to foreigners.</li>
+        <li><strong>In Australian and British English, &ldquo;watersports&rdquo; alone is a well-known sexual euphemism.</strong> In tourism context with surrounding words nobody misreads it, which is why the industry uses it freely. As the second word of a brand name, said out loud, it is a needless risk with your largest market.</li>
+        <li><strong>It locks you to one category</strong> when you already sell diving, turtle island trips and glass-bottom boats.</li>
+      </ul>
+      <p class="foot">Recommended lockup: <span class="num">SEGARA</span> as the wordmark, with &ldquo;Watersports &middot; Tanjung Benoa, Bali&rdquo; as a removable descriptor line. Primary domain segarabenoa.com, with segarawatersport.com and segaradive.com redirecting to it. Still to verify before committing: DJKI trademark classes 39 and 41, and the Instagram and TikTok handles.</p>
+    </div>
+
+    <div class="stack">
+      <h3>The lockup</h3>
+      <ul class="list">
+        <li><strong>Keep &ldquo;Watersport&rdquo; out of the wordmark.</strong> Set the name alone, with &ldquo;Watersports &middot; Tanjung Benoa, Bali&rdquo; as a separate descriptor line that can be removed at small sizes. The descriptor carries the search keyword without welding it to the brand, and it leaves room to add activities later.</li>
+        <li><strong>Keep the droplet, lose the rider.</strong> The teardrop silhouette is a good mark: it reads as water and it echoes the vessel holy water is poured from. The jet-ski rider inside it is too literal, illegible below about 32&nbsp;px, and ties a twelve-activity business to one product.</li>
+        <li><strong>The mark must survive a favicon.</strong> Test every version at 16&nbsp;px before approving anything.</li>
+      </ul>
+    </div>
+
+    <div class="stack">
+      <h3>Colour &mdash; get off the cyan</h3>
+      <p>The old build uses <span class="num">#00A3FF</span>. The competitor uses almost the same hue. So does nearly every operator at Tanjung Benoa and every stock watersport template. Saturated tropical cyan is the strongest single signal that a site came from a template. Go to deep ocean ink with a warm sunset accent: the same sea, photographed at a different hour, and it reads as expensive rather than as a flyer.</p>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#0A1D26"></div><div class="meta"><span class="nm">Benoa Ink</span><span class="hx">#0A1D26</span></div></div>
+        <div class="sw"><div class="chip" style="background:#13404E"></div><div class="meta"><span class="nm">Deep Channel</span><span class="hx">#13404E</span></div></div>
+        <div class="sw"><div class="chip" style="background:#C33C24"></div><div class="meta"><span class="nm">Sunset Signal</span><span class="hx">#C33C24</span></div></div>
+        <div class="sw"><div class="chip" style="background:#E8DCC8"></div><div class="meta"><span class="nm">Benoa Sand</span><span class="hx">#E8DCC8</span></div></div>
+        <div class="sw"><div class="chip" style="background:#EEF2F3"></div><div class="meta"><span class="nm">Sea Mist</span><span class="hx">#EEF2F3</span></div></div>
+        <div class="sw"><div class="chip" style="background:#0C7A63"></div><div class="meta"><span class="nm">Verified</span><span class="hx">#0C7A63</span></div></div>
+      </div>
+      <p class="foot">Ink and Deep Channel carry the site. Sunset Signal is reserved for one thing only: the booking action. Sand warms the photography. Verified is semantic, used for confirmations and included items.</p>
+    </div>
+
+    <div class="stack">
+      <h3>Type</h3>
+      <div class="spec">
+        <p class="big">Fifteen minutes on the water. Measured from the jetty.</p>
+        <p class="sub"><strong>Fraunces</strong> for display, <strong>Inter Tight</strong> for interface and body. A composed serif is the contrarian move in a category that defaults to aggressive italic sans. It reads as a company that has been doing this carefully for years, which is exactly the claim. If the client wants more sport energy, the alternative is Archivo Expanded over Inter Tight on the same palette.</p>
+      </div>
+    </div>
+
+    <div class="card stack-sm">
+      <span class="tag t-crit">Remove</span>
+      <h3>Glassmorphism</h3>
+      <p>The old build defines eleven separate frosted-glass utility classes. Blur-on-white over photography destroys text contrast, fails accessibility checks on roughly half the cards, and is the most recognisable AI-template signature in circulation. Replace with solid surfaces, a real border, and photography allowed to be the hero.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="site">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">07 &mdash; The site</p>
+      <h2>What makes it more catching than theirs</h2>
+      <p>Not more animation. The competitor already has scroll-reveal animations, and they leave half the page blank while they fire. Catching here means the page answers faster, looks like it cost more, and lets you do something no competitor&rsquo;s site lets you do.</p>
+    </div>
+
+    <div class="stack">
+      <h3>The one feature that wins</h3>
+      <div class="card stack-sm">
+        <span class="tag t-crit">Build this</span>
+        <h3>Combo builder</h3>
+        <p>Pick three or more activities, set the number of people, watch the total update live, book it. The competitor&rsquo;s own terms already allow custom combos at a three-activity, two-person minimum &mdash; they just never built the interface, so they publish nineteen packages named by number instead. A live builder replaces that entire wall of choices with one tool, it is genuinely useful on a phone, and it is the thing people screenshot and send to whoever they are travelling with.</p>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h3>Page by page</h3>
+      <div class="grid2">
+        <div class="card stack-sm">
+          <h4>Home</h4>
+          <p>Full-bleed footage you own, shot at Benoa, with a booking bar over it: date, people, activity. Then the certainty pillars as plain statements, the combo builder, real reviews with dates, and the beach-price comparison stated honestly. No &ldquo;about us&rdquo; block at the top, which is where the competitor starts.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>Activity pages, one per activity</h4>
+          <p>Twelve indexable pages, each with price, exact duration and what it is measured from, minimum age, medical exclusions, swimmer requirement, what is included, what to bring, and a short clip of what the ride actually looks like. These are the pages that will rank.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>Combos</h4>
+          <p>Three or four curated combos for people who do not want to choose &mdash; First Timer, Family Half Day, Adrenaline &mdash; plus the builder for everyone else. Names, never letters.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>Before you go</h4>
+          <p>The operational page the competitor buried in fine print: pickup zones and times, what to wear, lockers, weather cancellation policy, the 24-hour no-fly rule after diving, age and health limits. This page converts anxious bookers and earns links.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>Our beach</h4>
+          <p>Replaces the fake-statistics About page. Real crew with names and certifications, the equipment and its service schedule, where the jetty is, how long you have operated. Verifiable claims only.</p>
+        </div>
+        <div class="card stack-sm">
+          <h4>Guides</h4>
+          <p>The content engine the competitor abandoned in July 2024. Start from questions people actually type, not keyword pages.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h3>Booking flow</h3>
+      <div class="stack">
+        <div class="step"><span class="no">01</span><p>Pick activities or a combo, set people and date. The price is final and visible the whole way through.</p></div>
+        <div class="step"><span class="no">02</span><p>Pick a time slot and enter the hotel for pickup. One screen on mobile, not three.</p></div>
+        <div class="step"><span class="no">03</span><p>Pay deposit or full amount, card or local rails. Keep the existing Rp&nbsp;100.000 deposit rule for Indonesian citizens.</p></div>
+        <div class="step"><span class="no">04</span><p>Instant confirmation by email and WhatsApp with the pickup time, the driver contact and a code to show at the jetty.</p></div>
+      </div>
+      <p class="foot">Keep the WhatsApp button. It is how this market talks and removing it would cost bookings. It should be the help channel, not the checkout.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="seo" class="band-ink">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">08 &mdash; Search and distribution</p>
+      <h2>Open goals, easiest first</h2>
+    </div>
+    <div class="grid2">
+      <div class="card stack-sm">
+        <h3>Structured data</h3>
+        <p>Product and Offer on every activity, FAQPage on the before-you-go page, LocalBusiness with real coordinates, BreadcrumbList throughout. The competitor has none of it. A few hours of work for rich results they currently cannot get.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>Text as text</h3>
+        <p>Never render a price, a duration or an activity name inside an image. This alone makes your pages machine-readable where theirs are not.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>Real multilingual routes</h3>
+        <p>Server-rendered <span class="num">/en/</span> and <span class="num">/id/</span> with proper hreflang, then Simplified Chinese and Korean. Indexable translations beat a widget Google ignores.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>Reviews you can prove</h3>
+        <p>Pull live from Google Business with names, dates and ratings. Against six looping fake quotes, twenty real ones with dates is not a small advantage.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>Image budget</h3>
+        <p>Astro&rsquo;s image pipeline, AVIF with WebP fallback, correct sizes per breakpoint. Target a first load under 500&nbsp;KB against their 89 requests.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>Use the OTAs, do not fight them</h3>
+        <p>List on Klook and GetYourGuide for reach and review volume at 20&ndash;30% commission, and treat that as paid acquisition. Convert those guests to direct on the second booking with a code in the confirmation. Do not try to out-price them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="plan">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">09 &mdash; Build plan</p>
+      <h2>Four phases</h2>
+      <p>The existing Astro project is the starting point, not a rewrite. Phase 0 is non-negotiable and should happen today if anything is publicly reachable.</p>
+    </div>
+    <div class="stack">
+      <div class="step"><span class="no">P0</span><div class="stack-sm"><h4>Scrub</h4><p>Remove the competitor&rsquo;s email, the placeholder WhatsApp number, the invented statistics, the &ldquo;Liquid Glass Edition&rdquo; title and the 2024 copyright. Replace every hotlinked Stitch image, or take the site offline until real assets exist.</p></div></div>
+      <div class="step"><span class="no">P1</span><div class="stack-sm"><h4>Brand and content</h4><p>Lockup, palette, type, and a photo and video shoot at the beach. Write the real activity data: durations and how they are measured, age limits, medical exclusions, inclusions. Name the combos. This is the long pole and it is mostly not code.</p></div></div>
+      <div class="step"><span class="no">P2</span><div class="stack-sm"><h4>Rebuild</h4><p>Astro content collections for activities and combos, the twelve activity pages, structured data, image pipeline, before-you-go page, Google reviews integration, English-first with Indonesian routes.</p></div></div>
+      <div class="step"><span class="no">P3</span><div class="stack-sm"><h4>Booking</h4><p>Combo builder, availability, payment with the deposit rule intact, confirmation by email and WhatsApp. Then OTA listings and the guides engine.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="decisions" class="band">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <p class="eyebrow">10 &mdash; What I need from you</p>
+      <h2>Four decisions that change the work</h2>
+    </div>
+    <div class="grid2">
+      <div class="card stack-sm">
+        <h3>1. Operator or reseller?</h3>
+        <p>Do you own the jet skis, boats and parachutes, or broker another operator&rsquo;s? Every trust claim on this site depends on the answer. If it is brokered, the certainty position still works, but it rests on the booking guarantee rather than on equipment and crew.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>2. Which name?</h3>
+        <p>My recommendation is Segara as the wordmark, with the category word kept out of it, for the reasons in section 06. Tirta is ruled out by the collision, Toya by the client, Ombak by the field, and Seagara by its own spelling.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>3. Real payments, or structured enquiry?</h3>
+        <p>Full checkout with Midtrans or Xendit is the stronger product and a bigger build. A structured booking form that sends a complete pre-filled WhatsApp message is a fraction of the work and still beats the competitor. Both are valid; the choice sets the scope of Phase 3.</p>
+      </div>
+      <div class="card stack-sm">
+        <h3>4. What assets exist?</h3>
+        <p>Photography is the entire difference between premium and template. Is there a real library of footage at the beach, or does a shoot need budgeting? Everything in the current build is placeholder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding-block:2.5rem;border-top:1px solid var(--line)">
+  <div class="wrap srcs">
+    <p class="eyebrow">Sources</p>
+    <p>Competitor findings come from a live inspection of <a href="https://www.balidewatawatersport.com/">balidewatawatersport.com</a> on 24 Nov 2026. Arrivals data via <a href="https://balidiscovery.com/foreign-tourist-arrivals-to-bali-decline-in-april-2026/">Bali Discovery</a> and <a href="https://www.globaltourismstatistics.com/bali">Global Tourism Statistics</a>, both secondary to BPS Bali and worth verifying before any external use. Operator ratings and traveller complaints via <a href="https://www.klook.com/destination/p50297904-tanjung-benoa-watersports">Klook listings</a> and <a href="https://airial.travel/attractions/indonesia/tanjung-benoa-Jqr9ATAH">Airial</a>. OTA commission ranges via <a href="https://www.bokun.io/ota-bookings">Bokun</a>; mobile research and booking split via <a href="https://www.xola.com/articles/mobile-checkout-optimization-best-practices-to-drive-more-direct-bookings/">Xola</a>. The commission and mobile figures come from vendor sources with a commercial interest in the answer.</p>
+  </div>
+</footer>

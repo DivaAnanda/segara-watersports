@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ActivityCard from '../../components/ActivityCard.astro'
+import { breadcrumbs } from '../../lib/schema'
+import { CATEGORY_LABELS, formatIdr } from '../../lib/format'
+
+const activities = (await getCollection('activities'))
+  .map((e) => e.data)
+  .sort((a, b) => a.priceIdr - b.priceIdr)
+
+const order = ['surface', 'air', 'underwater', 'seabed', 'extreme', 'family']
+const grouped = order
+  .map((key) => ({
+    key,
+    label: CATEGORY_LABELS[key],
+    items: activities.filter((a) => a.category === key)
+  }))
+  .filter((g) => g.items.length > 0)
+---
+
+<BaseLayout
+  title="Activities"
+  description="Every watersport activity at Tanjung Benoa with its price, duration and what the duration is measured from. No hidden extras."
+  path="/activities"
+  jsonLd={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Activities', path: '/activities' }])]}
+>
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-6xl px-5 py-14">
+      <h1 class="font-display text-[length:var(--text-section)] font-semibold">Activities</h1>
+      <p class="mt-4 max-w-2xl text-white/75">
+        Every price below is per person unless it says otherwise, and it is the price you pay.
+        Durations are counted from the jetty, not from the desk.
+      </p>
+    </div>
+  </section>
+
+  <nav aria-label="Jump to category" class="border-b border-line bg-surface">
+    <ul class="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-5 py-3 text-sm">
+      {
+        grouped.map((g) => (
+          <li class="shrink-0">
+            <a href={`#${g.key}`} class="text-muted hover:text-signal">
+              {g.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    {
+      grouped.map((group) => (
+        <section id={group.key} class="mb-14 scroll-mt-20 last:mb-0">
+          <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+            <h2 class="font-display text-2xl font-semibold">{group.label}</h2>
+            <span class="tnum text-sm text-muted">
+              from {formatIdr(Math.min(...group.items.map((i) => i.priceIdr)))}
+            </span>
+          </div>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {group.items.map((a) => (
+              <ActivityCard {...a} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

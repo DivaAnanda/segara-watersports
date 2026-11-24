@@ -1,0 +1,93 @@
+---
+import { SITE } from '../lib/site'
+
+const year = new Date().getFullYear()
+
+const columns = [
+  {
+    heading: 'Activities',
+    links: [
+      { href: '/activities', label: 'All activities' },
+      { href: '/activities/parasailing-adventure', label: 'Parasailing' },
+      { href: '/activities/jet-ski-solo', label: 'Jet ski' },
+      { href: '/activities/sea-walker', label: 'Sea walker' }
+    ]
+  },
+  {
+    heading: 'Booking',
+    links: [
+      { href: '/combos', label: 'Combos' },
+      { href: '/book', label: 'Book a slot' },
+      { href: '/before-you-go', label: 'Before you go' }
+    ]
+  },
+  {
+    heading: 'About',
+    links: [
+      { href: '/our-beach', label: 'Our beach' },
+      { href: '/contact', label: 'Contact' }
+    ]
+  }
+]
+
+const socials = [
+  SITE.social.instagram && { href: SITE.social.instagram, label: 'Instagram' },
+  SITE.social.tiktok && { href: SITE.social.tiktok, label: 'TikTok' },
+  SITE.social.googleBusiness && { href: SITE.social.googleBusiness, label: 'Google' }
+].filter(Boolean) as { href: string; label: string }[]
+---
+
+<footer class="bg-ink text-white/70">
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-2xl font-semibold text-white">{SITE.brand}</p>
+        <p class="mt-1 text-[0.62rem] uppercase tracking-[0.18em] text-white/50">
+          {SITE.descriptor}
+        </p>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed">{SITE.tagline}</p>
+
+        {
+          socials.length > 0 && (
+            <ul class="mt-5 flex gap-4 text-sm">
+              {socials.map((s) => (
+                <li>
+                  <a href={s.href} class="hover:text-white">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      {
+        columns.map((col) => (
+          <div>
+            <h2 class="font-display text-sm font-semibold text-white">{col.heading}</h2>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              {col.links.map((link) => (
+                <li>
+                  <a href={link.href} class="hover:text-white">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {SITE.legalName ?? SITE.brand}. Tanjung Benoa, Bali.</p>
+      <div class="flex gap-5">
+        <a href="/terms" class="hover:text-white">Terms</a>
+        <a href="/privacy" class="hover:text-white">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>

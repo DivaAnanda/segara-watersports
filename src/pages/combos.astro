@@ -1,0 +1,146 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { breadcrumbs } from '../lib/schema'
+import { formatIdr } from '../lib/format'
+import {
+  COMBO_RULES,
+  exceedsPartsWithoutReason,
+  quote,
+  type PricedActivity
+} from '../lib/pricing'
+
+const activities = (await getCollection('activities')).map((e) => e.data)
+const bySlug = new Map<string, PricedActivity>(activities.map((a) => [a.slug, a]))
+
+// Prices are derived from the activity list, never stored on the combo. A
+// combo with open questions or an unpriced inclusion is withheld entirely.
+const priced = (await getCollection('combos'))
+  .map((e) => e.data)
+  .filter((combo) => combo.needsReview.length === 0 && combo.activitySlugs.length > 0)
+  .map((combo) => {
+    const selected = combo.activitySlugs
+      .map((slug) => bySlug.get(slug))
+      .filter(Boolean) as PricedActivity[]
+    const query = `p=${combo.minPeople}&${combo.activitySlugs.map((s) => `a=${s}`).join('&')}`
+    return { combo, result: quote(selected, combo.minPeople, combo.extras), query }
+  })
+  .filter(({ result }) => result.priced)
+  .sort((a, b) => a.result.perPerson - b.result.perPerson)
+
+// Fails the build rather than shipping the defect this page was rewritten to
+// remove: a combo that costs more than buying its own activities.
+for (const { combo, result } of priced) {
+  if (exceedsPartsWithoutReason(result)) {
+    throw new Error(
+      `Combo "${combo.name}" prices above its own activities. See docs/CONTENT-TODO.md section 0.`
+    )
+  }
+}
+
+const discountPercent = Math.round(COMBO_RULES.discountRate * 100)
+---
+
+<BaseLayout
+  title="Combos"
+  description="Starting points for a watersport combo at Tanjung Benoa. Every one is editable, and three or more activities takes 10% off."
+  path="/combos"
+  jsonLd={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Combos', path: '/combos' }])]}
+>
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-6xl px-5 py-14">
+      <h1 class="font-display text-[length:var(--text-section)] font-semibold">Combos</h1>
+      <p class="mt-4 max-w-2xl text-white/75">
+        These are starting points, not fixed packages. Take one as it is, or open it in the builder
+        and change anything. {COMBO_RULES.discountFrom} activities or more and
+        {discountPercent}% comes off.
+      </p>
+      <a
+        href="/build"
+        class="mt-7 inline-block rounded-sm bg-signal px-7 py-3 font-semibold text-white transition-colors hover:bg-signal-hover"
+      >
+        Start from scratch instead
+      </a>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <div class="grid gap-6 lg:grid-cols-3">
+      {
+        priced.map(({ combo, result, query }) => (
+          <section id={combo.slug} class="flex scroll-mt-20 flex-col border border-line bg-surface">
+            <div class="flex-1 p-6">
+              <h2 class="font-display text-2xl font-semibold">{combo.name}</h2>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{combo.summary}</p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-line pt-5 text-sm">
+                {result.lines.map((line) => (
+                  <li class="flex justify-between gap-3">
+                    <a href={`/activities/${line.slug}`} class="hover:text-signal">
+                      {line.name}
+                    </a>
+                    <span class="tnum shrink-0 text-muted">{formatIdr(line.total)}</span>
+                  </li>
+                ))}
+                {combo.extras
+                  .filter((extra) => extra.priceIdr === 0)
+                  .map((extra) => (
+                    <li class="flex justify-between gap-3 text-verified">
+                      <span>{extra.label}</span>
+                      <span class="shrink-0">included</span>
+                    </li>
+                  ))}
+                {result.extraLines.map((line) => (
+                  <li class="flex justify-between gap-3">
+                    <span>{line.label}</span>
+                    <span class="tnum shrink-0 text-muted">{formatIdr(line.total)}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {result.discountApplies ? (
+                <dl class="mt-5 space-y-1.5 border-t border-line pt-4 text-sm">
+                  <div class="flex justify-between gap-3">
+                    <dt class="text-muted">Separately</dt>
+                    <dd class="tnum text-muted line-through">
+                      {formatIdr(result.activitySubtotal + result.extrasTotal)}
+                    </dd>
+                  </div>
+                  <div class="flex justify-between gap-3 text-verified">
+                    <dt>{discountPercent}% combo discount</dt>
+                    <dd class="tnum">−{formatIdr(result.discount)}</dd>
+                  </div>
+                </dl>
+              ) : (
+                <p class="mt-5 border-l-2 border-verified bg-verified-soft px-3 py-2 text-sm text-verified">
+                  Add {result.activitiesToDiscount} more{' '}
+                  {result.activitiesToDiscount === 1 ? 'activity' : 'activities'} and
+                  {' '}{discountPercent}% comes off the whole combo.
+                </p>
+              )}
+            </div>
+
+            <div class="border-t border-line p-6">
+              <p class="tnum font-display text-2xl font-semibold">{formatIdr(result.perPerson)}</p>
+              <p class="mt-1 text-sm text-muted">
+                per person at {combo.minPeople} people · {formatIdr(result.total)} total
+              </p>
+              <a
+                href={`/book?${query}`}
+                class="mt-5 block rounded-sm bg-signal px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-signal-hover"
+              >
+                Book as it is
+              </a>
+              <a
+                href={`/build?${query}`}
+                class="mt-3 block rounded-sm border border-line px-6 py-2.5 text-center text-sm font-semibold transition-colors hover:border-ink"
+              >
+                Customise this combo
+              </a>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

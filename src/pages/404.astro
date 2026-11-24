@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Page not found" description="That page does not exist." path="/404">
+  <div class="mx-auto max-w-3xl px-5 py-20 text-center">
+    <h1 class="font-display text-[length:var(--text-section)] font-semibold">Page not found</h1>
+    <p class="mt-4 text-muted">That link does not go anywhere.</p>
+    <a href="/activities" class="mt-8 inline-block rounded-sm bg-signal px-7 py-3.5 font-semibold text-white hover:bg-signal-hover">
+      See the activities
+    </a>
+  </div>
+</BaseLayout>

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Segara design tokens.
+   Deliberately light-committed: this is a photography-led beach brand and the
+   imagery carries the page. color-scheme is pinned so form controls and
+   scrollbars do not invert under a dark OS setting. */
+@theme {
+  --color-ink: #0a1d26;
+  --color-ink-soft: #13404e;
+  --color-channel: #1d5a6d;
+  --color-signal: #c33c24;
+  --color-signal-hover: #a52f19;
+  --color-sand: #e8dcc8;
+  --color-mist: #eef2f3;
+  --color-surface: #ffffff;
+  --color-line: #ccd8dc;
+  --color-muted: #56696f;
+  --color-verified: #0c7a63;
+  --color-verified-soft: #e2f1ec;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-hero: clamp(2.5rem, 7vw, 5rem);
+  --text-section: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Prices and durations line up in columns across cards and tables. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

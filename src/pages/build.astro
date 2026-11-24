@@ -1,0 +1,387 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { breadcrumbs } from '../lib/schema'
+import { CATEGORY_LABELS, formatIdr } from '../lib/format'
+import { COMBO_RULES } from '../lib/pricing'
+
+const activities = (await getCollection('activities'))
+  .map((e) => e.data)
+  .sort((a, b) => a.priceIdr - b.priceIdr)
+
+const order = ['surface', 'air', 'underwater', 'seabed', 'extreme', 'family']
+const grouped = order
+  .map((key) => ({
+    key,
+    label: CATEGORY_LABELS[key],
+    items: activities.filter((a) => a.category === key)
+  }))
+  .filter((g) => g.items.length > 0)
+
+// Curated combos are starting points inside the builder, not a separate
+// product. Loading one fills the checkboxes and everything stays editable.
+const starters = (await getCollection('combos'))
+  .map((e) => e.data)
+  .filter((c) => c.needsReview.length === 0 && c.activitySlugs.length > 0)
+  .sort((a, b) => b.activitySlugs.length - a.activitySlugs.length)
+
+const payload = {
+  rules: COMBO_RULES,
+  activities: activities.map((a) => ({
+    slug: a.slug,
+    name: a.name,
+    priceIdr: a.priceIdr,
+    priceUnit: a.priceUnit,
+    partySize: a.partySize,
+    duration: a.duration
+  }))
+}
+
+const discountPercent = Math.round(COMBO_RULES.discountRate * 100)
+
+const unitNote = (unit: string, partySize: number) =>
+  unit === 'person' ? 'per person' : unit === 'boat' ? `per boat, up to ${partySize}` : `for ${partySize}`
+---
+
+<BaseLayout
+  title="Build your own combo"
+  description="Pick any watersport activities at Tanjung Benoa, set your group size, and see the total as you go. Three or more and 10% comes off."
+  path="/build"
+  jsonLd={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Build your own', path: '/build' }])]}
+>
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-6xl px-5 py-14">
+      <h1 class="font-display text-[length:var(--text-section)] font-semibold">
+        Build your own combo
+      </h1>
+      <p class="mt-4 max-w-2xl text-white/75">
+        Pick whatever you want. Reach {COMBO_RULES.discountFrom} activities and
+        {discountPercent}% comes off the lot. The total updates as you go, and it is the total you
+        pay.
+      </p>
+    </div>
+  </section>
+
+  <form method="get" action="/book" id="builder" class="mx-auto max-w-6xl px-5 py-12">
+    <div class="grid gap-10 lg:grid-cols-[1fr_21rem] lg:items-start">
+      <div>
+        <section aria-labelledby="starters-heading">
+          <h2 id="starters-heading" class="font-display text-lg font-semibold">
+            Start from one of ours, then change it
+          </h2>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {
+              starters.map((combo) => (
+                <button
+                  type="button"
+                  data-starter={combo.activitySlugs.join(',')}
+                  class="rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors hover:border-ink"
+                >
+                  {combo.name}
+                  <span class="ml-1.5 text-muted">{combo.activitySlugs.length}</span>
+                </button>
+              ))
+            }
+            <button
+              type="button"
+              data-starter=""
+              class="rounded-full border border-transparent px-4 py-2 text-sm text-muted underline-offset-4 hover:underline"
+            >
+              Clear
+            </button>
+          </div>
+        </section>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4 border-y border-line py-6">
+          <label for="people" class="font-display text-lg font-semibold">How many people?</label>
+          <div class="flex items-center border border-line bg-surface">
+            <button
+              type="button"
+              data-step="-1"
+              aria-label="One fewer person"
+              class="px-4 py-2.5 text-lg leading-none text-muted hover:text-signal"
+            >−</button>
+            <input
+              type="number"
+              id="people"
+              name="p"
+              value="2"
+              min={COMBO_RULES.minPeople}
+              max={COMBO_RULES.maxPeople}
+              inputmode="numeric"
+              class="tnum w-16 border-x border-line bg-transparent py-2.5 text-center font-semibold outline-none"
+            />
+            <button
+              type="button"
+              data-step="1"
+              aria-label="One more person"
+              class="px-4 py-2.5 text-lg leading-none text-muted hover:text-signal"
+            >+</button>
+          </div>
+        </div>
+
+        {
+          grouped.map((group) => (
+            <fieldset class="mt-9 border-0 p-0">
+              <legend class="font-display text-xl font-semibold">{group.label}</legend>
+              <div class="mt-4 grid gap-px bg-line sm:grid-cols-2">
+                {group.items.map((activity) => (
+                  <label class="flex cursor-pointer items-start gap-3 bg-surface p-4 transition-colors has-[:checked]:bg-verified-soft">
+                    <input
+                      type="checkbox"
+                      name="a"
+                      value={activity.slug}
+                      data-activity
+                      class="mt-1 size-4 shrink-0 accent-[#0c7a63]"
+                    />
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-3">
+                        <span class="font-semibold">{activity.name}</span>
+                        <span class="tnum shrink-0 text-sm text-muted">{activity.duration}</span>
+                      </span>
+                      <span class="tnum mt-1 block text-sm text-muted">
+                        {formatIdr(activity.priceIdr)}{' '}
+                        {unitNote(activity.priceUnit, activity.partySize)}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+      </div>
+
+      <aside
+        class="border border-line bg-surface p-6 max-lg:hidden lg:sticky lg:top-6"
+        aria-labelledby="summary-heading"
+      >
+        <h2 id="summary-heading" class="font-display text-xl font-semibold">Your combo</h2>
+
+        <ul data-lines class="mt-5 space-y-2.5 text-sm">
+          <li class="text-muted">Nothing picked yet.</li>
+        </ul>
+
+        <dl data-savings hidden class="mt-5 space-y-1.5 border-t border-line pt-4 text-sm">
+          <div class="flex justify-between gap-3">
+            <dt class="text-muted">Separately</dt>
+            <dd data-separately class="tnum text-muted line-through"></dd>
+          </div>
+          <div class="flex justify-between gap-3 text-verified">
+            <dt>{discountPercent}% combo discount</dt>
+            <dd data-discount class="tnum"></dd>
+          </div>
+        </dl>
+
+        <div class="mt-5 border-t border-line pt-5">
+          <p class="flex items-baseline justify-between">
+            <span class="text-sm text-muted">Total</span>
+            <span data-total class="tnum font-display text-2xl font-semibold">—</span>
+          </p>
+          <p data-per-person class="tnum mt-1 text-right text-sm text-muted"></p>
+        </div>
+
+        <p
+          data-nudge
+          hidden
+          class="mt-4 border-l-2 border-verified bg-verified-soft px-3 py-2 text-sm text-verified"
+        ></p>
+        <p data-problems role="status" aria-live="polite" class="mt-4 text-sm text-signal"></p>
+
+        <button
+          type="submit"
+          data-submit
+          class="mt-5 w-full rounded-sm bg-signal px-6 py-3 font-semibold text-white transition-colors hover:bg-signal-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+        >
+          Continue to booking
+        </button>
+
+        <button
+          type="button"
+          data-share
+          class="mt-3 w-full rounded-sm border border-line px-6 py-2.5 text-sm font-semibold transition-colors hover:border-ink"
+        >
+          Copy link to this combo
+        </button>
+      </aside>
+    </div>
+
+    <!-- Phone: the same summary, pinned to the bottom of the screen. -->
+    <div
+      class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface px-5 py-3 shadow-[0_-8px_24px_rgba(10,29,38,0.08)] lg:hidden"
+    >
+      <p
+        data-nudge
+        hidden
+        class="mb-2 rounded-sm bg-verified-soft px-2.5 py-1.5 text-xs text-verified"
+      ></p>
+      <div class="flex items-center gap-4">
+        <div class="min-w-0 flex-1">
+          <p data-count class="truncate text-xs text-muted">Nothing picked yet</p>
+          <p data-total class="tnum font-display text-xl font-semibold leading-tight">—</p>
+        </div>
+        <button
+          type="submit"
+          data-submit
+          class="shrink-0 rounded-sm bg-signal px-6 py-3 font-semibold text-white transition-colors hover:bg-signal-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+        >
+          Continue
+        </button>
+      </div>
+      <p data-problems role="status" aria-live="polite" class="mt-1 text-xs text-signal"></p>
+    </div>
+    <div class="h-28 lg:hidden" aria-hidden="true"></div>
+  </form>
+
+  <script type="application/json" id="builder-data" set:html={JSON.stringify(payload)} />
+
+  <script>
+    import { quote, COMBO_RULES, type PricedActivity } from '../lib/pricing'
+    import { formatIdr } from '../lib/format'
+
+    const dataEl = document.getElementById('builder-data')
+    const form = document.getElementById('builder') as HTMLFormElement | null
+
+    if (dataEl && form) {
+      const payload = JSON.parse(dataEl.textContent ?? '{}') as { activities: PricedActivity[] }
+      const bySlug = new Map(payload.activities.map((a) => [a.slug, a]))
+      const percent = Math.round(COMBO_RULES.discountRate * 100)
+
+      const peopleInput = form.querySelector<HTMLInputElement>('#people')!
+      const checkboxes = Array.from(form.querySelectorAll<HTMLInputElement>('[data-activity]'))
+      const linesEl = form.querySelector<HTMLElement>('[data-lines]')
+      const perPersonEl = form.querySelector<HTMLElement>('[data-per-person]')
+      const countEl = form.querySelector<HTMLElement>('[data-count]')
+      const savingsEl = form.querySelector<HTMLElement>('[data-savings]')
+      const separatelyEl = form.querySelector<HTMLElement>('[data-separately]')
+      const discountEl = form.querySelector<HTMLElement>('[data-discount]')
+      const totalEls = Array.from(form.querySelectorAll<HTMLElement>('[data-total]'))
+      const nudgeEls = Array.from(form.querySelectorAll<HTMLElement>('[data-nudge]'))
+      const problemEls = Array.from(form.querySelectorAll<HTMLElement>('[data-problems]'))
+      const submitEls = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-submit]'))
+      const shareBtn = form.querySelector<HTMLButtonElement>('[data-share]')
+
+      const clampPeople = () => {
+        const raw = Number.parseInt(peopleInput.value, 10)
+        const safe = Number.isNaN(raw) ? 2 : raw
+        return Math.min(Math.max(safe, COMBO_RULES.minPeople), COMBO_RULES.maxPeople)
+      }
+
+      function render() {
+        const people = clampPeople()
+        const selected = checkboxes
+          .filter((box) => box.checked)
+          .map((box) => bySlug.get(box.value))
+          .filter(Boolean) as PricedActivity[]
+
+        const result = quote(selected, people)
+
+        if (linesEl) {
+          linesEl.replaceChildren()
+          if (result.lines.length === 0) {
+            const li = document.createElement('li')
+            li.className = 'text-muted'
+            li.textContent = 'Nothing picked yet.'
+            linesEl.append(li)
+          } else {
+            for (const line of result.lines) {
+              const li = document.createElement('li')
+              li.className = 'flex justify-between gap-3'
+              const name = document.createElement('span')
+              name.className = 'min-w-0'
+              name.textContent = line.name
+              const amount = document.createElement('span')
+              amount.className = 'tnum shrink-0 text-muted'
+              amount.textContent = formatIdr(line.total)
+              li.append(name, amount)
+              linesEl.append(li)
+            }
+          }
+        }
+
+        const totalText = result.lines.length === 0 ? '—' : formatIdr(result.total)
+        for (const el of totalEls) el.textContent = totalText
+
+        if (perPersonEl) {
+          perPersonEl.textContent =
+            result.lines.length === 0 ? '' : `${formatIdr(result.perPerson)} per person`
+        }
+
+        if (savingsEl) savingsEl.hidden = !result.discountApplies
+        if (separatelyEl) separatelyEl.textContent = formatIdr(result.activitySubtotal)
+        if (discountEl) discountEl.textContent = `−${formatIdr(result.discount)}`
+
+        // Short of the threshold this is an opportunity, not an error, so it
+        // reads as an offer and never blocks the booking.
+        const short = result.activitiesToDiscount
+        const showNudge = selected.length > 0 && short > 0
+        for (const el of nudgeEls) {
+          el.hidden = !showNudge
+          if (showNudge) {
+            el.textContent = `Add ${short} more ${
+              short === 1 ? 'activity' : 'activities'
+            } and ${percent}% comes off the whole combo.`
+          }
+        }
+
+        if (countEl) {
+          const saving = result.discount > 0 ? ` · saves ${formatIdr(result.discount)}` : ''
+          countEl.textContent =
+            selected.length === 0
+              ? 'Nothing picked yet'
+              : `${selected.length} ${
+                  selected.length === 1 ? 'activity' : 'activities'
+                } · ${people} people${saving}`
+        }
+
+        for (const el of problemEls) el.textContent = result.problems.join(' · ')
+        for (const el of submitEls) el.disabled = !result.valid
+
+        const params = new URLSearchParams()
+        params.set('p', String(people))
+        for (const activity of selected) params.append('a', activity.slug)
+        history.replaceState(null, '', `${location.pathname}?${params}`)
+      }
+
+      // Restore a shared link before the first render.
+      const incoming = new URLSearchParams(location.search)
+      const wanted = new Set(incoming.getAll('a'))
+      if (wanted.size > 0) for (const box of checkboxes) box.checked = wanted.has(box.value)
+      const incomingPeople = incoming.get('p')
+      if (incomingPeople) peopleInput.value = incomingPeople
+
+      form.addEventListener('change', render)
+      peopleInput.addEventListener('input', render)
+
+      for (const starter of form.querySelectorAll<HTMLButtonElement>('[data-starter]')) {
+        starter.addEventListener('click', () => {
+          const slugs = new Set((starter.dataset.starter ?? '').split(',').filter(Boolean))
+          for (const box of checkboxes) box.checked = slugs.has(box.value)
+          render()
+        })
+      }
+
+      for (const stepper of form.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+        stepper.addEventListener('click', () => {
+          peopleInput.value = String(clampPeople() + Number(stepper.dataset.step))
+          render()
+        })
+      }
+
+      shareBtn?.addEventListener('click', async () => {
+        const original = shareBtn.textContent
+        try {
+          await navigator.clipboard.writeText(location.href)
+          shareBtn.textContent = 'Link copied'
+        } catch {
+          shareBtn.textContent = location.href
+        }
+        setTimeout(() => {
+          shareBtn.textContent = original
+        }, 2000)
+      })
+
+      render()
+    }
+  </script>
+</BaseLayout>

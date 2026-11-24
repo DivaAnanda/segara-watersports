@@ -1,0 +1,32 @@
+---
+import { SITE } from '../lib/site'
+
+interface Props {
+  title: string
+  description: string
+  path: string
+  image?: string | null
+  jsonLd?: Record<string, unknown>[]
+}
+
+const { title, description, path, image = null, jsonLd = [] } = Astro.props
+const canonical = new URL(path, SITE.domain).href
+const ogImage = image ? new URL(image, SITE.domain).href : null
+const fullTitle = path === '/' ? `${SITE.brand} — ${SITE.descriptor}` : `${title} · ${SITE.brand}`
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.brand} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{ogImage && <meta property="og:image" content={ogImage} />}
+<meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+{jsonLd.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}
