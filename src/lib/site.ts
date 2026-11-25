@@ -40,10 +40,22 @@ export const SITE = {
   },
 
   /** Rp 100.000 deposit for Indonesian citizens, carried over from the old terms. */
-  depositIdrDomestic: 100000
+  depositIdrDomestic: 100000,
+
+  /**
+   * Search engines are blocked until this is true.
+   *
+   * The site currently ships placeholder photography, no contact details and
+   * unverified safety data. Letting Google index that under a preview domain
+   * would put a half-finished page in the results and split ranking signals
+   * away from the real domain later. Flip to true at launch, on the real
+   * domain, once docs/CONTENT-TODO.md is cleared.
+   */
+  indexable: false
 } as const
 
 export const CONFIG_TODO: string[] = [
+  ...(SITE.indexable ? [] : ['SITE.indexable — search engines are BLOCKED; flip at launch']),
   ...(SITE.whatsapp ? [] : ['SITE.whatsapp — booking and help CTAs are hidden until set']),
   ...(SITE.email ? [] : ['SITE.email — contact page and schema omit email until set']),
   ...(SITE.phone ? [] : ['SITE.phone — LocalBusiness schema omits telephone until set']),

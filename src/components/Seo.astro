@@ -19,6 +19,8 @@ const fullTitle = path === '/' ? `${SITE.brand} — ${SITE.descriptor}` : `${tit
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 
+{!SITE.indexable && <meta name="robots" content="noindex, nofollow" />}
+
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.brand} />
 <meta property="og:title" content={fullTitle} />
