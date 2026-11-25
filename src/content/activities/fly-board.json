@@ -1,0 +1,24 @@
+{
+  "slug": "fly-board",
+  "name": "Fly Board",
+  "category": "extreme",
+  "priceIdr": 400000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "15 minutes",
+  "durationMinutes": 15,
+  "summary": "A board driven by water jets that lifts you above the surface. The hardest thing on this list to do well, and the most fun to watch.",
+  "goodFor": [
+    "Confident swimmers",
+    "Anyone who has done the rest"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": true,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

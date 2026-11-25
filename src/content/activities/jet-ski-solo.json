@@ -1,0 +1,23 @@
+{
+  "slug": "jet-ski-solo",
+  "name": "Jet Ski Solo",
+  "category": "surface",
+  "priceIdr": 500000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "15 minutes",
+  "durationMinutes": 15,
+  "summary": "The machine to yourself, within a marked area, with a guide boat on the water. Fifteen minutes measured from the jetty.",
+  "goodFor": [
+    "Confident riders"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": null,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

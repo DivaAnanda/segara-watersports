@@ -1,0 +1,21 @@
+{
+  "slug": "guided-three",
+  "name": "Guided Three",
+  "legacyCode": "E",
+  "legacyPriceIdr": 900000,
+  "minPeople": 2,
+  "summary": "An instructor stays with you through all three. For groups who want someone else making the calls.",
+  "activitySlugs": [
+    "donut-boat",
+    "parasailing-adventure",
+    "jet-ski-instructor"
+  ],
+  "extras": [
+    {
+      "label": "Instructor throughout",
+      "priceIdr": 0
+    }
+  ],
+  "needsReview": [],
+  "featured": false
+}

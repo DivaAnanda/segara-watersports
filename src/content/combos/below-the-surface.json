@@ -1,0 +1,16 @@
+{
+  "slug": "below-the-surface",
+  "name": "Below the Surface",
+  "legacyCode": "B",
+  "legacyPriceIdr": 750000,
+  "minPeople": 2,
+  "summary": "Built around the two ways to get under the water without a certification, with one towed ride to finish.",
+  "activitySlugs": [
+    "sea-walker",
+    "donut-boat",
+    "snorkeling"
+  ],
+  "extras": [],
+  "needsReview": [],
+  "featured": false
+}

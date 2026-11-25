@@ -1,0 +1,25 @@
+{
+  "slug": "snorkeling",
+  "name": "Snorkeling",
+  "category": "underwater",
+  "priceIdr": 135000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "60 minutes",
+  "durationMinutes": 60,
+  "summary": "Mask, snorkel and fins over the reef off Tanjung Benoa, with a guide in the water. No certification needed.",
+  "goodFor": [
+    "Families",
+    "Non-divers",
+    "Anyone wanting time in the water rather than on it"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": null,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

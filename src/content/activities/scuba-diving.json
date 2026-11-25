@@ -1,0 +1,29 @@
+{
+  "slug": "scuba-diving",
+  "name": "Scuba Diving",
+  "category": "underwater",
+  "priceIdr": 300000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "1 dive",
+  "durationMinutes": null,
+  "summary": "An introductory dive with an instructor. No certification required, and no experience assumed.",
+  "goodFor": [
+    "First dives",
+    "Confident swimmers"
+  ],
+  "safety": {
+    "minAge": 12,
+    "maxAge": 60,
+    "swimmerRequired": null,
+    "exclusions": [
+      "Asthma",
+      "Heart disease",
+      "Epilepsy",
+      "No flying within 24 hours after diving"
+    ],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

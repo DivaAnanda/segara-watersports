@@ -1,0 +1,24 @@
+{
+  "slug": "jet-ski-instructor",
+  "name": "Jet Ski with Instructor",
+  "category": "surface",
+  "priceIdr": 180000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "15 minutes",
+  "durationMinutes": 15,
+  "summary": "An instructor rides with you and takes over if you want them to. The right choice if you have never been on one.",
+  "goodFor": [
+    "First-timers",
+    "Nervous riders"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": null,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "glass-bottom-turtle-island",
+  "name": "Glass Bottom Boat & Turtle Island",
+  "category": "family",
+  "priceIdr": 450000,
+  "priceUnit": "boat",
+  "partySize": 10,
+  "duration": "60 minutes",
+  "durationMinutes": 60,
+  "summary": "One boat for up to ten people, out over the reef with the seabed visible through the hull, then across to the turtle conservation on Serangan. One flat price however many of you there are.",
+  "goodFor": [
+    "Families",
+    "Grandparents",
+    "Small children",
+    "Groups splitting one price"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": false,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

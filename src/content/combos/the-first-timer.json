@@ -1,0 +1,17 @@
+{
+  "slug": "the-first-timer",
+  "name": "The First Timer",
+  "legacyCode": "A",
+  "legacyPriceIdr": 850000,
+  "minPeople": 2,
+  "summary": "One of each kind: something towed, something airborne, something underwater, and an instructor on the jet ski with you.",
+  "activitySlugs": [
+    "parasailing-adventure",
+    "banana-boat",
+    "jet-ski-instructor",
+    "snorkeling"
+  ],
+  "extras": [],
+  "needsReview": [],
+  "featured": true
+}

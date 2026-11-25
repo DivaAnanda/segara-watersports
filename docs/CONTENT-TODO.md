@@ -4,83 +4,113 @@ Nothing in this list is guessed at in the code. Every unknown is `null`, every
 `null` renders as nothing or as a visible "awaiting confirmation", and
 `npm run build` prints the outstanding operator details at the end of the run.
 
-## 0. Combo pricing — fixed structurally, one number still to approve
+## 0. Pricing — settled
 
-### What was wrong
+### Activity prices: parity with Bali Dewata
 
-All five priced combos cost more per person than buying the same activities one
-by one. The combo builder, which totals the activity list, made that visible on
-the same site.
+Verified from their live site on 24 Nov 2026. Operator decision: price level
+with the nearest competitor rather than undercut. That fits the positioning,
+which sells certainty rather than being cheapest.
 
-### Which set of prices was wrong
-
-The combo prices. Working backwards, each listed combo price implied a
-different multiplier on the activity list:
-
-| Combo | Sum of its activities, per person | Old listed | Implied multiplier |
+| Activity | Was | Now | Change |
 | --- | ---: | ---: | ---: |
-| Guided Three | 465,000 | 900,000 | 2.28× |
-| Family Half Day | 285,000 | 550,000 | 2.27× |
-| Below the Surface | 495,000 | 750,000 | 1.78× |
-| The First Timer | 570,000 | 850,000 | 1.75× |
-| Three Classics | 440,000 | 600,000 | 1.60× |
+| Banana Boat | 60,000 | 60,000 | — |
+| Donut Boat | 85,000 | 95,000 | +12% |
+| Snorkeling | 130,000 | 135,000 | +4% |
+| Jet Ski with Instructor | 150,000 | 180,000 | +20% |
+| Fly Fish | 150,000 | 185,000 | +23% |
+| Parasailing Adventure | 230,000 | 250,000 | +9% |
+| Sea Walker | 280,000 | 300,000 | +7% |
+| Scuba Diving | 300,000 | 300,000 | — |
+| Fly Board | 400,000 | 400,000 | — |
+| Jet Ski Solo | 370,000 | 500,000 | +35% |
+| Jet Ski Couple | 550,000 | 650,000 | +18% |
+| Glass Bottom & Turtle Island | 450,000 per boat | 450,000 per boat | kept, see below |
 
-A 42% spread. If the activity prices were uniformly too low, the multiplier
-would be roughly constant across all five. It is not, so the combo prices were
-not derived from any coherent price list.
+### Glass Bottom stays a flat boat charter
 
-The activity prices, by contrast, sit at a consistent 0.74–1.00× of Bali
-Dewata's published prices for the same activities — a deliberate, even undercut.
-That is the trustworthy data.
+Confirmed by the operator: 450,000 for the whole boat, up to ten people,
+however many turn up. Bali Dewata sells the same trip at 250,000 **per seat**,
+so this is the one place the two businesses sell a different product rather
+than the same product at a different price.
 
-### What changed in the code
+| Party | Ours, flat | Per head | Bali Dewata | Guest saves |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 450,000 | 450,000 | 250,000 | −200,000 |
+| 2 | 450,000 | 225,000 | 500,000 | 50,000 |
+| 4 | 450,000 | 112,500 | 1,000,000 | 550,000 |
+| 6 | 450,000 | 75,000 | 1,500,000 | 1,050,000 |
+| 10 | 450,000 | 45,000 | 2,500,000 | 2,050,000 |
 
-Combo prices are no longer stored. `quote()` in `src/lib/pricing.ts` derives
-every combo price from the activity list, and `/combos`, `/build` and `/book`
-all call it. The old numbers survive as `legacyPriceIdr` for audit only; they
-are never displayed.
+**This is the strongest commercial asset on the price list.** From two people up
+it beats the competitor, and a family of four pays less than half. It is worth
+leading with on the family-facing pages and in any paid search aimed at
+families, which nobody in Tanjung Benoa is currently doing.
 
-This also means that if the activity prices are raised, every combo follows
-automatically. The contradiction cannot come back, and `/combos` throws at build
-time if a combo ever prices above its own parts.
+Two consequences:
+
+- **A solo traveller pays 200,000 more than they would next door.** That is
+  defensible because it is a private boat, not a seat, but the page must say
+  "one boat, up to ten" plainly so nobody feels overcharged. The current copy
+  does. If solo bookings matter, consider a per-seat option alongside it.
+- **This is the one price not benchmarked against anything**, because the
+  competitor has no equivalent product. Worth a margin review on its own.
+
+### Jet Ski Couple is a per-booking price
+
+The competitor lists every row as "/ Person", including Jet Ski Couple at
+650,000. Read literally that is 1,300,000 for two, against 1,000,000 for two
+solo rides — nobody would buy it. It is almost certainly 650,000 for the pair
+and their page labels every row the same way.
+
+Stored here as 650,000 per booking for 2. Confirm.
+
+### Not added: Water Car
+
+The competitor sells a Water Car at 399,999. Adding a product is a different
+decision from matching prices, so it is not in the list. Add it to
+`src/data/activities.json` if you run one.
 
 ### The discount rule
 
-**10% off once the basket reaches 3 activities.** Set by the operator.
+**10% off once the basket reaches 3 activities.** Three is a *discount
+threshold, not a booking minimum* — one or two activities still book, they just
+do not earn the discount, and falling short renders as an offer rather than an
+error.
 
-Three is a *discount threshold, not a booking minimum.* One or two activities
-are still bookable; they simply do not earn the discount. Falling short shows
-as an offer ("add 1 more activity and 10% comes off"), never as an error, and
-it never disables the booking button.
+Both numbers are `discountFrom` and `discountRate` in `src/lib/pricing.ts`, and
+every surface that prices a combo reads them from there.
 
-Both numbers live in `COMBO_RULES` in `src/lib/pricing.ts` — `discountFrom` and
-`discountRate` — and every surface that prices a combo reads them from there.
+### Combo prices are derived, never stored
 
-Current result, per person at each combo's quoted party size:
+The inherited combo prices implied activity multipliers of 1.60× to 2.28× — a
+42% spread — so all five cost more than their own parts. `quote()` now derives
+every combo price from the activity list, and `/combos` fails the build if a
+combo ever prices above its own activities. Even after the uplift to parity,
+every derived price still sits below the old listed one, so those numbers
+remain unexplained; they survive as `legacyPriceIdr` for audit only.
 
-| Combo | Activities | Separately | Discount | Per person |
-| --- | ---: | ---: | ---: | ---: |
-| Family Half Day | 2 | 570,000 | not yet | 285,000 |
-| Three Classics | 3 | 880,000 | −88,000 | 396,000 |
-| Guided Three | 3 | 930,000 | −93,000 | 418,500 |
-| Below the Surface | 3 | 990,000 | −99,000 | 445,500 |
-| The First Timer | 4 | 1,140,000 | −114,000 | 513,000 |
+| Combo | Activities | Separately | Discount | Per person | Old listed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Family Half Day | 2 | 570,000 | none | 285,000 | 550,000 |
+| Three Classics | 3 | 990,000 | −99,000 | 445,500 | 600,000 |
+| Guided Three | 3 | 1,050,000 | −105,000 | 472,500 | 900,000 |
+| Below the Surface | 3 | 1,060,000 | −106,000 | 477,000 | 750,000 |
+| The First Timer | 4 | 1,250,000 | −125,000 | 562,500 | 850,000 |
 
-Family Half Day sits at two activities, so it earns nothing yet. Its card and
-the builder both offer the third activity that unlocks the 10%, which is the
-upsell the rule is there to create. Either leave it as an entry-level bundle or
-add a third activity to the combo.
+Per person at each combo's quoted party size. Family Half Day includes the flat
+boat, so its per-person price falls as the group grows.
 
-### Read this before signing off the activity prices
+### What parity means for the copy
 
-Every figure above is below what the old site advertised. **If the old combo
-prices are what the business actually charges and sells at, then the activity
-price list is too low, not the combos too high.** In that case the fix is to
-raise the activity prices and leave the derivation alone — the combos rise with
-them automatically.
+The site must never imply it is the cheapest, because on eleven of twelve
+activities it is exactly level with Bali Dewata. Nothing claims that today and
+nothing should start to. The reasons to book stay the published all-in price,
+the timed rides and the confirmation before arrival.
 
-So the open question is not the discount, which is now set, but **which list
-reflects what guests actually pay today.**
+Two price claims still hold and both are honest: the online rate against the
+walk-up rate at the beach, which is the operator's own rate, and the flat boat
+against per-seat pricing for any group of two or more.
 
 ## 1. Contact and identity — `src/lib/site.ts`
 

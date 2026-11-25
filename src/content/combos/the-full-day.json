@@ -1,0 +1,24 @@
+{
+  "slug": "the-full-day",
+  "name": "The Full Day",
+  "legacyCode": "F",
+  "legacyPriceIdr": 950000,
+  "minPeople": 2,
+  "summary": "A full day on the beach with lunch and hotel transfer included.",
+  "activitySlugs": [],
+  "extras": [
+    {
+      "label": "Lunch",
+      "priceIdr": null
+    },
+    {
+      "label": "Hotel transfer",
+      "priceIdr": null
+    }
+  ],
+  "needsReview": [
+    "No activity list. The old build never said what a Full Day contains.",
+    "Lunch and hotel transfer have no prices."
+  ],
+  "featured": false
+}

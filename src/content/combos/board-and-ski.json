@@ -1,0 +1,14 @@
+{
+  "slug": "board-and-ski",
+  "name": "Board & Ski",
+  "legacyCode": "G",
+  "legacyPriceIdr": 950000,
+  "minPeople": 2,
+  "summary": "Towed behind a speedboat on a board, then on skis.",
+  "activitySlugs": [],
+  "extras": [],
+  "needsReview": [
+    "Wakeboarding, water skiing and the speedboat are not on the activity price list at all. Confirm whether they are offered, then add them as activities."
+  ],
+  "featured": false
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "jet-ski-couple",
+  "name": "Jet Ski Couple",
+  "category": "surface",
+  "priceIdr": 650000,
+  "priceUnit": "booking",
+  "partySize": 2,
+  "duration": "15 minutes",
+  "durationMinutes": 15,
+  "summary": "One machine, two riders, one price. Cheaper per person than booking two solo rides.",
+  "goodFor": [
+    "Couples",
+    "Parent and teenager"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": null,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

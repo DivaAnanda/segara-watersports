@@ -1,0 +1,24 @@
+{
+  "slug": "parasailing-adventure",
+  "name": "Parasailing Adventure",
+  "category": "air",
+  "priceIdr": 250000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "1 flight",
+  "durationMinutes": null,
+  "summary": "Towed into the air under a parachute, with the whole Benoa peninsula underneath you. The longer adventure circuit, not the short beach hop.",
+  "goodFor": [
+    "Almost everyone",
+    "Photographs"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": false,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

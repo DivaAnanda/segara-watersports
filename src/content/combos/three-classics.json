@@ -1,0 +1,16 @@
+{
+  "slug": "three-classics",
+  "name": "Three Classics",
+  "legacyCode": "H",
+  "legacyPriceIdr": 600000,
+  "minPeople": 2,
+  "summary": "The three activities most people come to Tanjung Benoa for, and nothing else.",
+  "activitySlugs": [
+    "fly-fish",
+    "parasailing-adventure",
+    "banana-boat"
+  ],
+  "extras": [],
+  "needsReview": [],
+  "featured": true
+}

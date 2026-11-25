@@ -1,0 +1,20 @@
+{
+  "slug": "family-half-day",
+  "name": "Family Half Day",
+  "legacyCode": "D",
+  "legacyPriceIdr": 550000,
+  "minPeople": 2,
+  "summary": "Nothing here requires swimming or nerve. The boat does the work and everyone stays dry unless they choose otherwise.",
+  "activitySlugs": [
+    "glass-bottom-turtle-island",
+    "banana-boat"
+  ],
+  "extras": [
+    {
+      "label": "Turtle Island visit",
+      "priceIdr": 0
+    }
+  ],
+  "needsReview": [],
+  "featured": true
+}

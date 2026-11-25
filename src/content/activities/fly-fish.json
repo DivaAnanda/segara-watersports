@@ -1,0 +1,24 @@
+{
+  "slug": "fly-fish",
+  "name": "Fly Fish",
+  "category": "air",
+  "priceIdr": 185000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "1 flight",
+  "durationMinutes": null,
+  "summary": "An inflatable wing towed fast enough to lift off the surface. You lie flat and hold on; it leaves the water, briefly.",
+  "goodFor": [
+    "Thrill-seekers",
+    "Pairs"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": null,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

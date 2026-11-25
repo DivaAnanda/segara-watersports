@@ -1,0 +1,29 @@
+{
+  "slug": "sea-walker",
+  "name": "Sea Walker",
+  "category": "seabed",
+  "priceIdr": 300000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "30 minutes",
+  "durationMinutes": 30,
+  "summary": "You walk on the seabed under a sealed helmet fed with air from the surface. Your head stays dry and you do not need to swim.",
+  "goodFor": [
+    "Non-swimmers",
+    "People who do not like masks",
+    "Anyone who wears contact lenses"
+  ],
+  "safety": {
+    "minAge": 12,
+    "maxAge": 60,
+    "swimmerRequired": false,
+    "exclusions": [
+      "Asthma",
+      "Heart disease",
+      "Epilepsy"
+    ],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "banana-boat",
+  "name": "Banana Boat",
+  "category": "surface",
+  "priceIdr": 60000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "1 round",
+  "durationMinutes": null,
+  "summary": "An inflatable towed behind a speedboat. The easiest thing on the beach to say yes to, and the one most groups start with.",
+  "goodFor": [
+    "First-timers",
+    "Groups",
+    "Children with an adult"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": false,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "donut-boat",
+  "name": "Donut Boat",
+  "category": "surface",
+  "priceIdr": 95000,
+  "priceUnit": "person",
+  "partySize": 1,
+  "duration": "1 round",
+  "durationMinutes": null,
+  "summary": "A towed ring that spins rather than bounces. Rougher than the banana boat and considerably harder to stay on.",
+  "goodFor": [
+    "Groups",
+    "Anyone who found the banana boat tame"
+  ],
+  "safety": {
+    "minAge": null,
+    "maxAge": null,
+    "swimmerRequired": false,
+    "exclusions": [],
+    "verified": false
+  },
+  "includes": [],
+  "image": null
+}

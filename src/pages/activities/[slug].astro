@@ -16,6 +16,19 @@ interface Props {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const activities = await getCollection('activities')
+
+  // The filename is the URL and the slug field is what combos reference. If a
+  // CMS edit ever let them drift apart, combos would silently point at pages
+  // that do not exist, so the build stops instead.
+  for (const entry of activities) {
+    if (entry.id !== entry.data.slug) {
+      throw new Error(
+        `Activity file "${entry.id}.json" has slug "${entry.data.slug}". ` +
+          'The filename and the slug field must match.'
+      )
+    }
+  }
+
   const all = activities.map((entry) => entry.data)
   return activities.map((entry) => ({
     params: { slug: entry.data.slug },

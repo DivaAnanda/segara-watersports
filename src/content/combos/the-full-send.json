@@ -1,0 +1,23 @@
+{
+  "slug": "the-full-send",
+  "name": "The Full Send",
+  "legacyCode": "C",
+  "legacyPriceIdr": null,
+  "minPeople": 2,
+  "summary": "The three hardest things on the beach, filmed. Not a first-day booking.",
+  "activitySlugs": [
+    "fly-board",
+    "scuba-diving",
+    "parasailing-adventure"
+  ],
+  "extras": [
+    {
+      "label": "GoPro video",
+      "priceIdr": null
+    }
+  ],
+  "needsReview": [
+    "GoPro video has no price. Set extras[].priceIdr, or 0 if it is genuinely free."
+  ],
+  "featured": false
+}
