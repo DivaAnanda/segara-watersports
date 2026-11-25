@@ -18,6 +18,82 @@ npm run check    # type and content-schema check
 
 `npm run build` ends by listing any operator details that are still unset.
 
+## Editing prices without a developer
+
+Sveltia CMS at **`/admin/`**. It is a Git-backed CMS: an edit becomes a commit
+on this repo, which triggers a Vercel rebuild. No database, no server, no
+running cost.
+
+That is deliberate. Prices change rarely and matter a lot, and this project
+already lost a day to pricing data nobody could trace. Git gives a per-change
+author, timestamp and one-command rollback for free, which a database would
+not.
+
+### Setup, once
+
+1. **Create the GitHub repo and push.** The CMS has nothing to write to until
+   this exists.
+2. **Replace `OWNER/REPO`** in `public/admin/config.yml` with the real
+   repository. Until then the admin loads but cannot sign in, which is
+   intended — a plausible-looking placeholder would be worse.
+3. **Connect the Vercel project to that repo** so a CMS commit redeploys the
+   site. Without it, edits land in Git but the site never updates.
+4. **Sign in** at `/admin/` with "Sign In Using Access Token" and a GitHub
+   fine-grained token scoped to this repo with **Contents: read and write**.
+   The dialog links to GitHub with the permissions preselected.
+
+No OAuth app and no auth proxy are needed for the token route. If
+non-technical staff later need to sign in without handling tokens, deploy
+[Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on
+Cloudflare Workers and add `base_url` to the backend config.
+
+### What the CMS can edit
+
+- **Activities** — price, unit, party size, durations, safety details, photos.
+- **Combos** — activities are picked from a relation list, not typed, so a
+  combo cannot reference an activity that does not exist.
+- **Photos** — uploads land in `public/img` and replace the "photo needed"
+  placeholders.
+
+Two guards survive editing: `safety.verified` keeps unconfirmed safety details
+off the site, and anything left in a combo's `needsReview` list keeps that
+combo off the site.
+
+### Notes
+
+- The Sveltia script is **pinned** in `public/admin/index.html`. It ships
+  several releases a week, so bump it deliberately.
+- Content lives as one JSON file per entry under `src/content/`, named after
+  its slug. The build fails if a filename and its `slug` field drift apart.
+- Every schema field has an explicit default. A CMS omits empty fields rather
+  than writing `null`, so without them the first save would break the build.
+- `/admin/` only resolves in the production build. The Astro dev server does
+  not serve directory indexes from `public/`, so use `/admin/index.html`
+  locally.
+
+## Deployment
+
+Live on Vercel at **https://segara-watersports.vercel.app** (project
+`diva-anandas-projects/segara-watersports`). Static output, no server, no
+database, no environment variables.
+
+```
+npx vercel deploy --prod   # or just push once a Git remote is connected
+```
+
+**Search engines are blocked.** `SITE.indexable` is `false`, which emits
+`noindex, nofollow` on every page and makes `/robots.txt` disallow everything.
+That is deliberate: the site ships placeholder photography, no contact details
+and unverified safety data, and indexing that under a preview domain would put
+a half-finished page in the results and split ranking signals away from the
+real domain later.
+
+Flip `SITE.indexable` to `true` at launch, on the real domain, once
+`docs/CONTENT-TODO.md` is cleared. The build warns while it is false.
+
+Production URLs on Vercel are public by default; deployment protection applies
+to preview builds only. So this link is shareable as-is.
+
 ## Layout
 
 ```

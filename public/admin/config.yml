@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS. Edits here become commits on the repo below, which triggers a
+# Vercel rebuild. Every price change is a diff with an author and a timestamp,
+# and reverting one is a git revert.
+#
+# SETUP: replace OWNER/REPO with the real GitHub repository. Until then the
+# admin will load and fail to sign in, which is intended — a placeholder that
+# looked plausible would be worse.
+
+backend:
+  name: github
+  repo: OWNER/REPO
+  branch: master
+  commit_messages:
+    create: 'content: add {{collection}} {{slug}}'
+    update: 'content: update {{collection}} {{slug}}'
+    delete: 'content: remove {{collection}} {{slug}}'
+
+site_url: https://segara-watersports.vercel.app
+display_url: https://segara-watersports.vercel.app
+
+media_folder: /public/img
+public_folder: /img
+
+collections:
+  - name: activities
+    label: Activities
+    label_singular: Activity
+    folder: /src/content/activities
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}} — IDR {{priceIdr}}'
+    sortable_fields: [name, priceIdr, category]
+    fields:
+      - label: URL slug
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9-]+$', 'Lowercase letters, numbers and hyphens only']
+        hint: >-
+          Becomes the page address and the filename. Combos reference activities
+          by this value, so changing it changes the URL. The build fails if it
+          stops matching the filename.
+      - { label: Name, name: name, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options: [surface, air, underwater, seabed, extreme, family]
+        hint: Groups the activity on the listing and the builder.
+      - label: Price (IDR)
+        name: priceIdr
+        widget: number
+        value_type: int
+        min: 1
+        hint: >-
+          The whole price list is at parity with Bali Dewata. Combo prices are
+          derived from this number, so changing it changes every combo too.
+      - label: Priced per
+        name: priceUnit
+        widget: select
+        options:
+          - { label: Per person, value: person }
+          - { label: Per booking (shared machine), value: booking }
+          - { label: Per boat, value: boat }
+      - label: People per unit
+        name: partySize
+        widget: number
+        value_type: int
+        min: 1
+        default: 1
+        hint: >-
+          Only matters when priced per booking or per boat. A boat of 10 means
+          a party of 11 is charged for two boats.
+      - { label: Duration shown, name: duration, widget: string, hint: 'For example "15 minutes" or "1 round".' }
+      - label: Duration in minutes
+        name: durationMinutes
+        widget: number
+        value_type: int
+        required: false
+        hint: Leave empty where the activity is counted in rounds or flights.
+      - { label: Summary, name: summary, widget: text }
+      - { label: Good for, name: goodFor, widget: list, required: false }
+      - label: Safety
+        name: safety
+        widget: object
+        collapsed: false
+        fields:
+          - { label: Minimum age, name: minAge, widget: number, value_type: int, required: false }
+          - { label: Maximum age, name: maxAge, widget: number, value_type: int, required: false }
+          - label: Swimming required
+            name: swimmerRequired
+            widget: boolean
+            required: false
+            hint: >-
+              Leave untouched while it genuinely depends on the person. Once
+              you switch it either way it becomes a firm yes or no.
+          - { label: Medical exclusions, name: exclusions, widget: list, required: false }
+          - label: Confirmed by the operator
+            name: verified
+            widget: boolean
+            default: false
+            hint: >-
+              None of the safety details above appear on the website until this
+              is switched on. Do not switch it on until the figures are real.
+      - { label: What is included, name: includes, widget: list, required: false }
+      - { label: Photo, name: image, widget: image, required: false, hint: 'Replaces the "photo needed" placeholder.' }
+
+  - name: combos
+    label: Combos
+    label_singular: Combo
+    folder: /src/content/combos
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}} — {{activitySlugs}}'
+    sortable_fields: [name]
+    fields:
+      - label: URL slug
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9-]+$', 'Lowercase letters, numbers and hyphens only']
+      - { label: Name, name: name, widget: string, hint: 'A name people can choose between. Never a letter or a number.' }
+      - { label: Summary, name: summary, widget: text }
+      - label: Activities
+        name: activitySlugs
+        widget: relation
+        collection: activities
+        value_field: slug
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        hint: >-
+          Pick from the real activity list. Three or more earns the 10% combo
+          discount; fewer is still bookable at list price.
+      - label: Extra inclusions
+        name: extras
+        widget: list
+        required: false
+        collapsed: false
+        summary: '{{fields.label}}'
+        fields:
+          - { label: What, name: label, widget: string }
+          - label: Price per person (IDR)
+            name: priceIdr
+            widget: number
+            value_type: int
+            min: 0
+            required: false
+            hint: >-
+              0 means genuinely included at no charge. Leaving it empty means
+              the price is unknown, and the combo stays off the website until
+              it is filled in.
+      - label: Minimum people
+        name: minPeople
+        widget: number
+        value_type: int
+        min: 1
+        default: 2
+        hint: The party size the quoted per-person price is based on.
+      - label: Show on the homepage
+        name: featured
+        widget: boolean
+        default: false
+      - label: Open questions
+        name: needsReview
+        widget: list
+        required: false
+        hint: >-
+          Anything listed here keeps the combo off the website. Empty the list
+          once the question is answered and it goes live on the next deploy.
+      - label: Old package code
+        name: legacyCode
+        widget: string
+        required: false
+        hint: Audit trail only. Never shown on the site.
+      - label: Old listed price (IDR)
+        name: legacyPriceIdr
+        widget: number
+        value_type: int
+        required: false
+        hint: Audit trail only. The live price is derived from the activities above.
