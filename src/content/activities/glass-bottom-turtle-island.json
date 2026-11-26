@@ -22,5 +22,14 @@
     "verified": false
   },
   "includes": [],
-  "image": null
+  "image": "/img/activities/glass-bottom-turtle-island.webp",
+  "imageCredit": {
+    "title": "Glass Bottom Boat",
+    "creator": "D-Stanley",
+    "creatorUrl": "https://www.flickr.com/photos/79721788@N00",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/79721788@N00/10029944306",
+    "temporary": true
+  }
 }

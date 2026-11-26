@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import ActivityCard from '../components/ActivityCard.astro'
 import PhotoSlot from '../components/PhotoSlot.astro'
+import PhotoCredit from '../components/PhotoCredit.astro'
+import heroCredit from '../lib/hero-credit.json'
 import { localBusiness } from '../lib/schema'
 import { formatIdr } from '../lib/format'
 import { COMBO_RULES, quote, type PricedActivity } from '../lib/pricing'
@@ -81,9 +83,20 @@ const pillars = [
         </p>
       </div>
 
-      <div class="border border-white/10">
-        <PhotoSlot label="Hero — parasailing over Benoa, shot by us" ratio="4 / 5" priority={true} />
-      </div>
+      <figure class="m-0">
+        <div class="border border-white/10">
+          <PhotoSlot
+            label="Hero — parasailing over Benoa, shot by us"
+            src="/img/hero.webp"
+            alt="A Balinese pavilion on the rocks at Tanjung Benoa, with calm water beyond"
+            ratio="4 / 5"
+            priority={true}
+          />
+        </div>
+        <figcaption>
+          <PhotoCredit credit={heroCredit} class="mt-2 text-white/50" />
+        </figcaption>
+      </figure>
     </div>
   </section>
 

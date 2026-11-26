@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import PhotoSlot from '../../components/PhotoSlot.astro'
+import PhotoCredit from '../../components/PhotoCredit.astro'
 import ActivityCard from '../../components/ActivityCard.astro'
 import { breadcrumbs, productOffer } from '../../lib/schema'
 import { CATEGORY_LABELS, priceLabel } from '../../lib/format'
@@ -96,9 +97,20 @@ const facts = [
 
   <article class="mx-auto max-w-6xl px-5 py-8">
     <div class="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-      <div class="border border-line">
-        <PhotoSlot label={activity.name} src={activity.image} ratio="4 / 3" priority={true} />
-      </div>
+      <figure class="m-0">
+        <div class="border border-line">
+          <PhotoSlot
+            label={activity.name}
+            src={activity.image}
+            alt={activity.name}
+            ratio="4 / 3"
+            priority={true}
+          />
+        </div>
+        <figcaption>
+          <PhotoCredit credit={activity.imageCredit} class="mt-2" />
+        </figcaption>
+      </figure>
 
       <div>
         <p class="text-[0.7rem] uppercase tracking-[0.2em] text-muted">

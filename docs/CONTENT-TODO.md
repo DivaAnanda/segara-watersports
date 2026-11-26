@@ -170,13 +170,34 @@ exact activities so nothing is hidden:
   jetty location.
 - **Terms** and **Privacy** — needed before any payment goes live.
 
-## 5. Photography
+## 5. Photography — stock in place, real photos still the goal
 
-Every image is a `PhotoSlot` placeholder that renders a labelled dark block and
-says what is missing. Nothing is hotlinked and no stock is used. Search the
-codebase for `PhotoSlot` to find every slot; pass `src` to fill one.
+Ten slots now carry licensed stock from Openverse: the homepage hero and nine
+activities. Every one is CC BY 2.0, CC0 or Public Domain Mark, so all are
+cleared for commercial use. Each is credited under the photo and on `/credits`,
+as CC BY requires, and each says plainly that it is not the operator's own.
 
-Priority shots: the hero, then one per activity, then the crew and the jetty.
+Three activities had nothing usable and keep the "photo needed" placeholder:
+**Donut Boat, Fly Fish, Sea Walker.** The candidates were a dog, a London Tube
+sign and a sea lion.
+
+What stock cannot fix:
+
+- **None of it is your beach, your boats or your crew** (the hero happens to be
+  a real Tanjung Benoa shot, and the scuba photo is Nusa Lembongan, but neither
+  is yours). For a brand selling certainty, real photography is still the
+  priority.
+- **Resolution is ~1024 px.** Fine for cards and detail pages, soft on retina
+  screens for the hero.
+
+**Fastest route to real photos:** Bali Dewata's activity images are design
+exports with the logo, price and phone number burned in, in a layout typical of
+Canva. Same owner, so the clean originals almost certainly exist in whichever
+Canva or Drive account made them. Ask whoever produces the Bali Dewata social
+posts.
+
+**Replacing a photo:** upload it in the CMS on that activity, then delete the
+"Photo credit" block, or the stock credit stays under your own photo.
 
 ## 6. Still to verify on the name
 

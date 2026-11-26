@@ -24,6 +24,25 @@ const safetySchema = z
   })
   .default({})
 
+/**
+ * Attribution for a photo that is not the operator's own. CC BY requires
+ * title, author, source and licence to be shown, so the site renders this
+ * under the photo and on /credits. `temporary` marks stock that should be
+ * replaced by real photography from the beach.
+ */
+const imageCreditSchema = z
+  .object({
+    title: z.string(),
+    creator: z.string(),
+    creatorUrl: z.string().nullable().default(null),
+    license: z.string(),
+    licenseUrl: z.string().nullable().default(null),
+    sourceUrl: z.string().nullable().default(null),
+    temporary: z.boolean().default(true)
+  })
+  .nullable()
+  .default(null)
+
 const activities = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/activities' }),
   schema: z.object({
@@ -39,7 +58,8 @@ const activities = defineCollection({
     goodFor: z.array(z.string()).default([]),
     safety: safetySchema,
     includes: z.array(z.string()).default([]),
-    image: z.string().nullable().default(null)
+    image: z.string().nullable().default(null),
+    imageCredit: imageCreditSchema
   })
 })
 

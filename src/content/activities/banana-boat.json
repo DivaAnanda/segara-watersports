@@ -21,5 +21,14 @@
     "verified": false
   },
   "includes": [],
-  "image": null
+  "image": "/img/activities/banana-boat.webp",
+  "imageCredit": {
+    "title": "Banana boat in Moonlight Beach, Kemer",
+    "creator": "arnybo",
+    "creatorUrl": "https://www.flickr.com/photos/7503937@N04",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/7503937@N04/3857500962",
+    "temporary": true
+  }
 }

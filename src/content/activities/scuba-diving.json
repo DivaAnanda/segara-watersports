@@ -25,5 +25,14 @@
     "verified": false
   },
   "includes": [],
-  "image": null
+  "image": "/img/activities/scuba-diving.webp",
+  "imageCredit": {
+    "title": "Scuba diving Bali Nusa Lembongan",
+    "creator": "Ilse Reijs and Jan-Noud Hutten",
+    "creatorUrl": "https://www.flickr.com/photos/39891373@N07",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/39891373@N07/4177992240",
+    "temporary": true
+  }
 }

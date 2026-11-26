@@ -19,5 +19,14 @@
     "verified": false
   },
   "includes": [],
-  "image": null
+  "image": "/img/activities/jet-ski-solo.webp",
+  "imageCredit": {
+    "title": "Jet Skis",
+    "creator": "arriba",
+    "creatorUrl": "https://www.flickr.com/photos/24861179@N00",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/24861179@N00/163878475",
+    "temporary": true
+  }
 }

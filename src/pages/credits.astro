@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PhotoCredit from '../components/PhotoCredit.astro'
+import heroCredit from '../lib/hero-credit.json'
+
+const credited = (await getCollection('activities'))
+  .map((e) => e.data)
+  .filter((a) => a.image && a.imageCredit)
+  .sort((a, b) => a.name.localeCompare(b.name))
+---
+
+<BaseLayout
+  title="Photo credits"
+  description="Credits and licences for the photographs used on this site."
+  path="/credits"
+>
+  <div class="mx-auto max-w-3xl px-5 py-16">
+    <h1 class="font-display text-[length:var(--text-section)] font-semibold">Photo credits</h1>
+    <p class="mt-4 text-muted">
+      Some photographs on this site are licensed stock used while our own are being shot. They are
+      credited here as their licences require, and none of them show our boats, crew or guests.
+    </p>
+
+    <dl class="mt-10 divide-y divide-line border-y border-line">
+      <div class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+        <dt class="w-48 shrink-0 text-sm font-semibold">Homepage</dt>
+        <dd><PhotoCredit credit={heroCredit} /></dd>
+      </div>
+      {
+        credited.map((activity) => (
+          <div class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+            <dt class="w-48 shrink-0 text-sm font-semibold">
+              <a href={`/activities/${activity.slug}`} class="hover:text-signal">
+                {activity.name}
+              </a>
+            </dt>
+            <dd>
+              <PhotoCredit credit={activity.imageCredit} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</BaseLayout>

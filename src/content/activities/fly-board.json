@@ -20,5 +20,14 @@
     "verified": false
   },
   "includes": [],
-  "image": null
+  "image": "/img/activities/fly-board.webp",
+  "imageCredit": {
+    "title": "What will they think of next....Flyboard.",
+    "creator": "Bernard Spragg",
+    "creatorUrl": "https://www.flickr.com/photos/88123769@N02",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://www.flickr.com/photos/88123769@N02/16615882276",
+    "temporary": true
+  }
 }

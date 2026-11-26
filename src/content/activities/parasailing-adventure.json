@@ -20,5 +20,14 @@
     "verified": false
   },
   "includes": [],
-  "image": null
+  "image": "/img/activities/parasailing-adventure.webp",
+  "imageCredit": {
+    "title": "Parasailing at Puerto Vallarta",
+    "creator": "D-Stanley",
+    "creatorUrl": "https://www.flickr.com/photos/79721788@N00",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/79721788@N00/16643283550",
+    "temporary": true
+  }
 }

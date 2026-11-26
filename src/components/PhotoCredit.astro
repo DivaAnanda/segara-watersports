@@ -1,0 +1,33 @@
+---
+/**
+ * TASL attribution (title, author, source, licence) as CC BY requires.
+ * Renders nothing for the operator's own photos, which carry no credit.
+ */
+interface Credit {
+  title: string
+  creator: string
+  creatorUrl: string | null
+  license: string
+  licenseUrl: string | null
+  sourceUrl: string | null
+  temporary: boolean
+}
+
+interface Props {
+  credit: Credit | null
+  class?: string
+}
+
+const { credit, class: className = '' } = Astro.props
+const link = 'underline-offset-2 hover:underline'
+---
+
+{/* Kept on single lines on purpose: Astro turns line breaks between inline
+    elements into spaces, which put a gap before every comma. */}
+{
+  credit && (
+    <p class:list={['text-xs leading-relaxed text-muted', className]}>
+      Photo: {credit.sourceUrl ? <a href={credit.sourceUrl} rel="nofollow noopener" class={link}>“{credit.title}”</a> : <span>“{credit.title}”</span>} by {credit.creatorUrl ? <a href={credit.creatorUrl} rel="nofollow noopener" class={link}>{credit.creator}</a> : <span>{credit.creator}</span>}, {credit.licenseUrl ? <a href={credit.licenseUrl} rel="license nofollow noopener" class={link}>{credit.license}</a> : <span>{credit.license}</span>}.{credit.temporary && <span> Illustrative stock photo, not our own.</span>}
+    </p>
+  )
+}

@@ -108,6 +108,22 @@ collections:
               is switched on. Do not switch it on until the figures are real.
       - { label: What is included, name: includes, widget: list, required: false }
       - { label: Photo, name: image, widget: image, required: false, hint: 'Replaces the "photo needed" placeholder.' }
+      - label: Photo credit
+        name: imageCredit
+        widget: object
+        required: false
+        collapsed: true
+        hint: >-
+          Only for photos that are not your own. When you upload your own photo,
+          remove this whole block, or the old stock credit stays under it.
+        fields:
+          - { label: Photo title, name: title, widget: string }
+          - { label: Photographer, name: creator, widget: string }
+          - { label: Photographer link, name: creatorUrl, widget: string, required: false }
+          - { label: Licence, name: license, widget: string, hint: 'For example "CC BY 2.0".' }
+          - { label: Licence link, name: licenseUrl, widget: string, required: false }
+          - { label: Original photo link, name: sourceUrl, widget: string, required: false }
+          - { label: Temporary stock, name: temporary, widget: boolean, default: true }
 
   - name: combos
     label: Combos
