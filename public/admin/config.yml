@@ -4,14 +4,15 @@
 # Vercel rebuild. Every price change is a diff with an author and a timestamp,
 # and reverting one is a git revert.
 #
-# SETUP: replace OWNER/REPO with the real GitHub repository. Until then the
-# admin will load and fail to sign in, which is intended — a placeholder that
-# looked plausible would be worse.
+# Sign in at /admin/ with "Sign In Using Access Token" and a GitHub
+# fine-grained token scoped to this repo with Contents: read and write.
+# "Sign In with GitHub" does NOT work here: it points at Netlify's hosted
+# OAuth service, which only serves sites hosted on Netlify.
 
 backend:
   name: github
-  repo: OWNER/REPO
-  branch: master
+  repo: DivaAnanda/segara-watersports
+  branch: main
   commit_messages:
     create: 'content: add {{collection}} {{slug}}'
     update: 'content: update {{collection}} {{slug}}'

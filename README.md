@@ -29,23 +29,30 @@ already lost a day to pricing data nobody could trace. Git gives a per-change
 author, timestamp and one-command rollback for free, which a database would
 not.
 
-### Setup, once
+Repo: [DivaAnanda/segara-watersports](https://github.com/DivaAnanda/segara-watersports),
+branch `main`.
 
-1. **Create the GitHub repo and push.** The CMS has nothing to write to until
-   this exists.
-2. **Replace `OWNER/REPO`** in `public/admin/config.yml` with the real
-   repository. Until then the admin loads but cannot sign in, which is
-   intended — a plausible-looking placeholder would be worse.
-3. **Connect the Vercel project to that repo** so a CMS commit redeploys the
-   site. Without it, edits land in Git but the site never updates.
-4. **Sign in** at `/admin/` with "Sign In Using Access Token" and a GitHub
-   fine-grained token scoped to this repo with **Contents: read and write**.
-   The dialog links to GitHub with the permissions preselected.
+### Signing in
 
-No OAuth app and no auth proxy are needed for the token route. If
-non-technical staff later need to sign in without handling tokens, deploy
+Use **"Sign In Using Access Token"** with a GitHub fine-grained token scoped
+to this repo with **Contents: read and write**. The dialog links straight to
+GitHub with the permissions preselected. The token is stored in that browser
+only; it never reaches the site or anyone else.
+
+**"Sign In with GitHub" does not work and cannot be made to work as-is.** That
+button posts to `api.netlify.com/auth`, Netlify's hosted OAuth service, which
+only serves sites hosted on Netlify. This site is on Vercel, so it answers
+`Not Found`. It is a leftover default from Decap, which Sveltia inherits.
+
+There is no email-and-password option, and there cannot be. GitHub never lets
+a third-party page take your GitHub password, and OAuth needs a client secret,
+which a static page has nowhere safe to keep. So it is either a token you
+generate yourself or a small OAuth server you host.
+
+If non-technical staff later need to sign in without handling tokens, deploy
 [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on
-Cloudflare Workers and add `base_url` to the backend config.
+Cloudflare Workers and add `base_url` to the backend config. Then the GitHub
+button works, pointed at your own service instead of Netlify's.
 
 ### What the CMS can edit
 
